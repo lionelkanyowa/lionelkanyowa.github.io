@@ -1,30 +1,20 @@
-// Site interactions: mobile navigation and privacy-friendly video facades.
-(function () {
-    'use strict';
-
-    // Close the mobile menu after choosing a page.
-    var navTrigger = document.getElementById('nav-trigger');
-    if (navTrigger) {
-        document.querySelectorAll('.nav-menu .page-link').forEach(function (link) {
-            link.addEventListener('click', function () { navTrigger.checked = false; });
-        });
-    }
-
-    // Load a YouTube iframe only after the visitor chooses a video.
-    document.querySelectorAll('.vid[data-yt]').forEach(function (vid) {
-        vid.addEventListener('click', function (e) {
-            e.preventDefault();
-            var id = vid.getAttribute('data-yt');
-            var thumb = vid.querySelector('.thumb');
-            if (!id || !thumb || vid.dataset.loaded) return;
-            var iframe = document.createElement('iframe');
-            iframe.setAttribute('src', 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0');
-            iframe.setAttribute('title', vid.getAttribute('data-title') || 'Video player');
-            iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
-            iframe.setAttribute('allowfullscreen', '');
-            thumb.innerHTML = '';
-            thumb.appendChild(iframe);
-            vid.dataset.loaded = 'true';
-        });
-    });
-})();
+// Click-to-load video facade. Without JavaScript each card stays a plain YouTube link.
+// No iframe, no YouTube request beyond the thumbnail until the visitor clicks.
+document.querySelectorAll('[data-video-id]').forEach(function (card) {
+  var link = card.querySelector('.video__media');
+  if (!link) return;
+  link.addEventListener('click', function (event) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    var frame = document.createElement('div');
+    frame.className = 'video__media';
+    var iframe = document.createElement('iframe');
+    iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(card.dataset.videoId) + '?autoplay=1&rel=0';
+    iframe.title = card.dataset.videoTitle || 'YouTube video';
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    iframe.allowFullscreen = true;
+    frame.appendChild(iframe);
+    link.replaceWith(frame);
+    iframe.focus();
+  });
+});

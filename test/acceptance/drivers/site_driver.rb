@@ -227,6 +227,24 @@ module Acceptance
           end
         end
 
+        def video_cards(doc)
+          doc.css("main .videos .video[data-video-id]").map do |item|
+            media_link = item.at_css("a.video__media")
+            title_link = item.at_css("h2 a")
+            {
+              id: item["data-video-id"],
+              media_href: media_link&.[]("href"),
+              title: title_link&.text&.gsub(/\s+/, " ")&.strip,
+              title_href: title_link&.[]("href"),
+              meta: item.at_css(".video__meta")&.text&.gsub(/\s+/, " ")&.strip
+            }
+          end
+        end
+
+        def iframe_count(doc)
+          doc.css("iframe").size
+        end
+
         def journal_entries(doc)
           doc.css("main .log .entry").map do |entry|
             link = entry.at_css("h3 a")

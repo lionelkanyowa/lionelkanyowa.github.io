@@ -313,6 +313,21 @@ module Acceptance
       assert_includes essay[:where].to_s, "Medium", "Expected essay entry to indicate Medium"
     end
 
+    def see_plain_youtube_video_without_embedded_player(id:, title:, meta:)
+      assert_equal 0, Drivers::SiteDriver.iframe_count(@doc),
+        "Expected no embedded iframe on #{@current_page} before interaction"
+
+      cards = Drivers::SiteDriver.video_cards(@doc)
+      assert_equal 1, cards.size, "Expected 1 video card on Videos, got #{cards.size}"
+      card = cards.first
+      expected_url = "https://www.youtube.com/watch?v=#{id}"
+      assert_equal id, card[:id]
+      assert_equal expected_url, card[:media_href], "Expected video thumbnail to link to #{expected_url}"
+      assert_equal expected_url, card[:title_href], "Expected video title to link to #{expected_url}"
+      assert_equal title, card[:title], "Expected video title #{title.inspect}, got #{card[:title].inspect}"
+      assert_equal meta, card[:meta], "Expected video meta #{meta.inspect}, got #{card[:meta].inspect}"
+    end
+
     def see_posts_neutralized(expected_day_facts)
       provider_pattern = /launch ?school|launchschool|launch-school|lsbot/i
 

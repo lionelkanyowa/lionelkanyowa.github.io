@@ -2,29 +2,21 @@
 layout: default
 title: Videos
 permalink: /videos/
-description: Short videos documenting Launch School and the software-engineering journey.
+description: Occasional videos about what I'm learning and building.
 ---
 
-<section class="about-hero">
-  <div class="wrap">
-    <h1 class="about-title">Videos</h1>
-    <p class="about-stand">Short videos documenting Launch School, the home lab, and the road from network and systems administration into software engineering.</p>
+<div class="wrap">
+  <div class="page-head">
+    <h1>Videos</h1>
+    <p class="intro">Occasional videos about what I'm learning and building.</p>
   </div>
-</section>
-
-<section class="block">
-  <div class="wrap">
-    {% if site.data.videos and site.data.videos.size > 0 %}
-    <div class="vids">
-      {% for v in site.data.videos %}
-      {% include video.html video=v %}
-      {% endfor %}
-    </div>
-    {% else %}
-    <div class="sec-head">
-      <h2>First videos are coming soon</h2>
-      <p>I'm setting up to record the journey. When the first videos are up, they'll show here — and you'll be able to play them right on the page.</p>
-    </div>
-    {% endif %}
-  </div>
-</section>
+  {% if site.data.videos and site.data.videos.size > 0 %}
+  <ul class="videos">
+    {% for v in site.data.videos %}
+    {% include video.html video=v %}
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p>No videos yet.</p>
+  {% endif %}
+</div>
