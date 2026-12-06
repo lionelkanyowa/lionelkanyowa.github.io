@@ -567,6 +567,11 @@ module Acceptance
         "Expected About footer tagline to be #{tagline.inspect}"
     end
 
+    def see_all_internal_links_images_and_scripts_valid
+      Drivers::SiteDriver.check_html_proofer(@site_dir)
+      assert true
+    end
+
     def see_posts_neutralized(expected_day_facts)
       provider_pattern = /launch ?school|launchschool|launch-school|lsbot/i
 

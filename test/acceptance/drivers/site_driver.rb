@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "fileutils"
+require "html-proofer"
 require "open3"
 require "rbconfig"
 require "nokogiri"
@@ -426,6 +427,16 @@ module Acceptance
           raise "Invalid PNG header in #{rel_path}" unless header.start_with?("\x89PNG\r\n\x1A\n".b)
 
           header.byteslice(16, 8).unpack("NN")
+        end
+
+        def check_html_proofer(site_dir)
+          HTMLProofer.check_directory(
+            site_dir,
+            disable_external: true,
+            checks: %w[Links Images Scripts],
+            ignore_empty_alt: true,
+            log_level: :error
+          ).run
         end
 
         def feed_entries(site_dir)
