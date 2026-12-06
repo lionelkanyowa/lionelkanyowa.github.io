@@ -391,6 +391,39 @@ module Acceptance
       end
     end
 
+    def see_about_portrait_after_heading(heading:, alt:, credit:)
+      portraits = Drivers::SiteDriver.about_portraits(@doc)
+      assert_equal 1, portraits.size,
+        "Expected 1 portrait figure on About, got #{portraits.size}"
+
+      lead = portraits.first
+      assert_equal alt, lead[:alt], "Expected portrait alt #{alt.inspect}, got #{lead[:alt].inspect}"
+      assert_equal credit, lead[:caption], "Expected portrait credit #{credit.inspect}, got #{lead[:caption].inspect}"
+      refute_empty lead[:width].to_s, "Expected About lead portrait width attribute to be set"
+      refute_empty lead[:height].to_s, "Expected About lead portrait height attribute to be set"
+      refute_equal "lazy", lead[:loading], "Expected About lead portrait not to load lazily"
+
+      order = Drivers::SiteDriver.about_source_order(@doc)
+      heading_idx = order.index { |kind, text| kind == :heading && text == heading }
+      portrait_idx = order.index { |kind, _| kind == :portrait }
+      first_para_idx = order.index { |kind, _| kind == :paragraph }
+      using_idx = order.index { |kind, _| kind == :using_heading }
+
+      refute_nil heading_idx, "Expected heading #{heading.inspect} on About"
+      refute_nil portrait_idx, "Expected portrait figure on About"
+      refute_nil first_para_idx, "Expected body paragraphs on About"
+      refute_nil using_idx, "Expected 'What I'm using now' section on About"
+
+      assert_operator heading_idx, :<, portrait_idx,
+        "Expected portrait to come after heading #{heading.inspect} in source order"
+      assert_operator portrait_idx, :<, first_para_idx,
+        "Expected portrait to come before the first paragraph in source order"
+
+      last_portrait_idx = order.rindex { |kind, _| kind == :portrait }
+      assert_operator last_portrait_idx, :<, using_idx,
+        "Expected no portrait after 'What I'm using now'"
+    end
+
     def see_posts_neutralized(expected_day_facts)
       provider_pattern = /launch ?school|launchschool|launch-school|lsbot/i
 

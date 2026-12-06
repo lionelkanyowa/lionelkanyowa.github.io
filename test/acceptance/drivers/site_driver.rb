@@ -259,6 +259,23 @@ module Acceptance
           end
         end
 
+        def about_source_order(doc)
+          main = doc.at_css("main")
+          return [] unless main
+
+          main.css("h1, figure.portrait, .about-body p, #using-title").map do |node|
+            if node.name == "h1"
+              [:heading, node.text.gsub(/\s+/, " ").strip]
+            elsif node.name == "figure"
+              [:portrait, node.at_css("figcaption")&.text&.gsub(/\s+/, " ")&.strip]
+            elsif node["id"] == "using-title"
+              [:using_heading, node.text.gsub(/\s+/, " ").strip]
+            else
+              [:paragraph, node.text.gsub(/\s+/, " ").strip]
+            end
+          end
+        end
+
         def writing_essays(doc)
           doc.css("main .essays .essay").map do |item|
             link = item.at_css("h3 a")

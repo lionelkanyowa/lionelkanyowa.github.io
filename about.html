@@ -2,41 +2,35 @@
 layout: default
 title: About
 permalink: /about/
-description: Network and systems administrator, mastery-based learner, home-lab tinkerer — expanding beyond infrastructure into software engineering.
+description: Network and systems administrator working toward infrastructure engineering.
 ---
 
-<section class="about-hero">
-  <div class="wrap">
-    <h1 class="about-title">From systems to software</h1>
-  </div>
-</section>
-
-<section class="about-body">
-  <div class="wrap split">
-    <div class="prose">
+<div class="wrap">
+  <div class="about-layout">
+    <div class="page-head about-head">
+      <h1>A little about me</h1>
+    </div>
+    <figure class="portrait about-portrait">
+      <img src="{{ '/assets/images/lionel-about-560.jpg' | relative_url }}"
+           srcset="{{ '/assets/images/lionel-about-560.jpg' | relative_url }} 560w, {{ '/assets/images/lionel-about.jpg' | relative_url }} 1067w"
+           sizes="(max-width: 899px) 180px, 280px"
+           width="560" height="840" fetchpriority="high"
+           alt="Lionel Kanyowa smiling at a wooden counter, a camera and a coffee cup in front of him.">
+      <figcaption>Photo by Anthony Isensee.</figcaption>
+    </figure>
+    <div class="about-body">
       <p>I'm Lionel Kanyowa, a Network and Systems Administrator at a nonprofit in Michigan. Most days I'm responsible for the technology that keeps our organization running—from hybrid identity and endpoint management to telephony, networking, and the internal tools our distributed staff rely on. I earned a B.S. in Informatics from Andrews University, but a large part of what I use every day has been self-taught through years of building, breaking, and troubleshooting systems.</p>
 
       <p>Lately I've been expanding into software engineering through Launch School. Its mastery-based approach fits the way I like to learn. I don't mind spending extra time on a topic if it means I truly understand it. For me, learning isn't just about knowing that something works—it's about understanding why it works.</p>
 
       <p>That same curiosity is what led me to build a home lab. I run a private network behind an OPNsense firewall and host open-source services on Proxmox. I didn't build it for a résumé or certifications; I built it because I wanted to understand how all the pieces fit together. I enjoy seeing how systems interact, and once a technical problem catches my attention, I usually can't leave it alone until I've figured it out.</p>
     </div>
-
-    <aside class="portrait">
-      <figure>
-        <img src="{{ '/assets/images/lionel-about.jpg' | relative_url }}"
-             alt="Lionel Kanyowa holding a coffee at a cafe counter, a camera resting in front of him"
-             width="733" height="1100" loading="lazy">
-        <figcaption>Photo by Anthony Isensee.</figcaption>
-      </figure>
-    </aside>
   </div>
-</section>
 
-<section class="section" aria-labelledby="using-title">
-  <div class="wrap">
+  <section class="section" aria-labelledby="using-title">
     <h2 class="kicker" id="using-title">What I'm using now</h2>
     <ul class="using">
       <li><div><span class="using__name">KodeKloud</span>, <span class="using__desc">the study platform I'm working through.</span></div></li>
     </ul>
-  </div>
-</section>
+  </section>
+</div>
