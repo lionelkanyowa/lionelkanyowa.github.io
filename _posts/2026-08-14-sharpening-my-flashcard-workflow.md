@@ -1,20 +1,20 @@
 ---
 layout: post
-title: "Sharpening my flashcard workflow with LSBot"
+title: "Sharpening my flashcard workflow"
 date: 2026-08-14 20:00:00 -0400
-tags: [launch-school, ruby]
+tags: [ruby]
 excerpt: "Today I started my study session by finishing the final exercise from the Variables chapter with relative ease."
 ---
 
 Today I started my study session by finishing the final exercise from the Variables chapter
 with relative ease.
 
-I gave LSBot all the questions I had generated from the chapter, along with a prompt asking
+I gave the course's AI tutor all the questions I had generated from the chapter, along with a prompt asking
 it to revise them for quality and accuracy. For anyone reading this who might find it
 useful, here is the prompt:
 
 ```
-I am making flashcard questions for active recall while studying Launch School material.
+I am making flashcard questions for active recall while studying course material.
 
 Please review my flashcard questions for the chapter/assignment below.
 
@@ -25,7 +25,7 @@ My goals:
 - Identify redundant or overlapping questions.
 - Suggest clearer wording for questions worth keeping.
 - Suggest which questions should be removed, reframed, combined, or added.
-- Keep the questions focused on the current chapter unless another Launch School concept is directly relevant.
+- Keep the questions focused on the current chapter unless another course concept is directly relevant.
 
 Please organize your feedback into:
 1. Questions worth keeping
@@ -35,7 +35,7 @@ Please organize your feedback into:
 5. A cleaned-up final flashcard set
 
 When giving feedback:
-- Use the Launch School chapter content as the main reference.
+- Use the course chapter content as the main reference.
 - Keep explanations brief but clear.
 - If a question is too broad for a flashcard, make it more specific.
 - If a question asks for a long explanation, suggest splitting it into smaller cards.
@@ -50,22 +50,22 @@ My flashcard questions:
 ```
 
 After receiving the revised questions, I completed an active recall session entirely from
-memory. Once I had written my answers, I gave LSBot another prompt asking it to review them.
+memory. Once I had written my answers, I gave the course's AI tutor another prompt asking it to review them.
 Here is that prompt for anyone interested:
 
 ```
-I just finished this Launch School chapter/assignment, and I completed an active recall session by answering questions from memory without looking at my notes or the book.
+I just finished this course chapter/assignment, and I completed an active recall session by answering questions from memory without looking at my notes or the book.
 
 These questions and answers will become my flashcards.
-Please review the quality of my answers and give feedback based on the Launch School material.
+Please review the quality of my answers and give feedback based on the course material.
 
 My goals:
 - Check whether my answers are accurate according to the chapter.
-- Check whether my wording is precise enough for Launch School expectations.
+- Check whether my wording is precise enough for the course's expectations.
 - Identify answers that are incomplete, vague, misleading, or too broad.
 - Suggest what concepts I need to strengthen.
 - Help me improve the answers while keeping them concise enough for flashcards.
-- Preserve important Launch School terminology where possible.
+- Preserve important course terminology where possible.
 - Point out any misunderstandings or subtle distinctions I missed.
 - Do not over-expand the answers unless extra precision is necessary.
 
@@ -77,12 +77,12 @@ Please organize your feedback into:
 5. Suggested improved flashcard answers
 
 When reviewing:
-- Use the current Launch School chapter as the primary reference.
+- Use the current course chapter as the primary reference.
 - Keep feedback concise but specific.
 - Explain why an answer needs improvement when helpful.
 - If my answer is correct, affirm it directly.
 - If my answer is too wordy for a flashcard, suggest a shorter version.
-- If my answer lacks precision, suggest Launch School-style wording.
+- If my answer lacks precision, suggest course-style wording.
 - Avoid adding advanced concepts unless they are directly relevant to the chapter.
 
 Chapter/course I'm studying:

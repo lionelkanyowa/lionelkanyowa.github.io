@@ -2,12 +2,12 @@
 layout: post
 title: "A birthday study session, and finishing the chapter"
 date: 2026-08-11 15:00:00 -0400
-tags: [launch-school, ruby]
+tags: [ruby]
 excerpt: "Today was a relaxed but special day: it was my birthday! I took the day off work and still managed to spend a couple of hours studying."
 ---
 
 Today was a relaxed but special day: it was my birthday! I took the day off work and still
-managed to spend a couple of hours studying at Launch School.
+managed to spend a couple of hours studying.
 
 I didn't get to study on Monday, August 10, but I made up for it today. To finish the last
 chapter, I answered the end-of-chapter questions without looking at my notes. I referred
@@ -17,8 +17,8 @@ After finishing the questions, I completed an active recall session using the qu
 had created while reading. I was able to answer most of them entirely from memory, with
 only a couple of exceptions.
 
-Once I finished, I gave my answers to LSBot for review. The feedback was fairly positive.
-LSBot found that I had a strong understanding of the material, though some of my answers
+Once I finished, I gave my answers to the course's AI tutor for review. The feedback was fairly positive.
+The course's AI tutor found that I had a strong understanding of the material, though some of my answers
 lacked precision. I made the necessary corrections and added the revised answers to Mochi
 as flashcards.
 

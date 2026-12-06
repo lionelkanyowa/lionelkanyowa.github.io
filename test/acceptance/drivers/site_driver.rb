@@ -224,6 +224,13 @@ module Acceptance
           Nokogiri::HTML5.parse(File.read(full_path))
         end
 
+        def read_raw_file(site_dir, rel_path)
+          full_path = File.join(site_dir, rel_path)
+          raise "Built file not found: #{full_path}" unless File.exist?(full_path)
+
+          File.read(full_path)
+        end
+
         def post_details(doc)
           article = doc.at_css("main article")
           return nil unless article

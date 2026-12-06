@@ -2,7 +2,7 @@
 layout: post
 title: "Switching to Ruby, and simplifying how I take notes"
 date: 2026-08-09 20:00:00 -0400
-tags: [launch-school, ruby]
+tags: [ruby]
 excerpt: "Today was a very productive day. I finally got my revamped personal website up and running, which has been something I've wanted to do for a while."
 image: /assets/images/studylog/2026-08-09-study-notes.jpg
 image_alt: "An open notebook and laptop on a quiet wooden desk beside a mug."
@@ -13,7 +13,7 @@ image_height: 1000
 Today was a very productive day. I finally got my revamped personal website up and
 running, which has been something I've wanted to do for a while.
 
-I also made a pretty significant decision in my Launch School journey. After spending
+I also made a pretty significant decision in my programming course. After spending
 quite a bit of time trying to make the Python track work, I decided to switch to Ruby.
 The reason is simple: I just wasn't enjoying Python. For me, it made learning programming
 feel dry, and I found myself looking forward to study sessions less and less. Ruby, on the
@@ -30,7 +30,7 @@ Another thing that made today's session productive was simplifying my note-takin
 apps with increasingly complex workflows, I decided to keep things simple with Apple Notes.
 As I read each chapter, I identify the key concepts and turn them into questions and
 answers. I then test myself using active recall before checking my answers against the
-textbook or the Launch School Bot. Once I'm confident I understand the concept, I convert
+textbook or the course's AI tutor. Once I'm confident I understand the concept, I convert
 it into a flashcard. That's the entire system.
 
 ## Topics covered

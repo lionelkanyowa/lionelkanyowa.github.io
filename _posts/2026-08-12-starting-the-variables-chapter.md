@@ -2,7 +2,7 @@
 layout: post
 title: "Starting the Variables chapter, and switching notes to Notion"
 date: 2026-08-12 20:00:00 -0400
-tags: [launch-school, ruby]
+tags: [ruby]
 excerpt: "Today I started working through the \"Variables\" chapter. It was a pretty smooth read, thanks to my previous experience with Python."
 ---
 

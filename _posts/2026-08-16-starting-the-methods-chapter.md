@@ -2,7 +2,7 @@
 layout: post
 title: "Wrapping up Variables, and starting Methods"
 date: 2026-08-16 18:00:00 -0400
-tags: [launch-school, ruby]
+tags: [ruby]
 excerpt: "Today I corrected my flashcards from the Variables chapter and stored them in Mochi. I now have a solid collection of flashcards for practicing active recall on what I've learned so far."
 ---
 

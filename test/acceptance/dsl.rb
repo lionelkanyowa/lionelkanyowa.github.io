@@ -248,6 +248,29 @@ module Acceptance
       refute_match(/\bweekly\b/i, text, "Expected journal index not to promise weekly posts")
     end
 
+    def see_posts_neutralized(expected_day_facts)
+      provider_pattern = /launch ?school|launchschool|launch-school|lsbot/i
+
+      journal_raw = Drivers::SiteDriver.read_raw_file(@site_dir, "studylog/index.html")
+      refute_match provider_pattern, journal_raw,
+        "Expected journal list not to name the course provider or chatbot"
+
+      feed_raw = Drivers::SiteDriver.read_raw_file(@site_dir, "feed.xml")
+      refute_match provider_pattern, feed_raw,
+        "Expected feed (including post bodies and tags) not to name the course provider or chatbot"
+
+      expected_day_facts.each do |url_path, expected_fact|
+        rel = File.join(url_path.sub(%r{\A/}, ""), "index.html")
+        raw = Drivers::SiteDriver.read_raw_file(@site_dir, rel)
+        refute_match provider_pattern, raw,
+          "Expected post #{url_path} not to name the course provider or chatbot"
+
+        post = Drivers::SiteDriver.post_details(Drivers::SiteDriver.read_path(@site_dir, url_path))
+        assert_includes post[:body], expected_fact,
+          "Expected post #{url_path} to preserve what happened that day (#{expected_fact.inspect})"
+      end
+    end
+
     def see_path_groups(expected_groups)
       groups = Drivers::SiteDriver.path_groups(@doc)
       assert_equal expected_groups.size, groups.size,
