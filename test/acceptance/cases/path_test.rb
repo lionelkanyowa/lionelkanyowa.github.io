@@ -23,7 +23,7 @@ class PathTest < AcceptanceTest
       1 => ["LFCS"],
       2 => [],
       3 => ["Terraform Associate (004)"],
-      4 => ["AZ-104", "AZ-305 or SC-500"],
+      4 => ["AZ-104"],
       5 => ["CKA"],
       6 => ["CNPE"]
     )

@@ -162,6 +162,23 @@ module Acceptance
         "Expected email not to appear inside the footer social icon row"
     end
 
+    def see_phase_summary_without_goals(phase_id, expected_summary)
+      phase = Drivers::SiteDriver.path_phases(@doc).find { |p| p[:id] == phase_id }
+      refute_nil phase, "Expected phase #{phase_id} on the path"
+      assert_equal expected_summary, phase[:summary],
+        "Expected phase #{phase_id} summary to be #{expected_summary.inspect}, got #{phase[:summary].inspect}"
+      assert_empty phase[:goals],
+        "Expected phase #{phase_id} to have no Goal label, got #{phase[:goals].inspect}"
+    end
+
+    def see_no_internal_roadmap_hedges(phrases)
+      body = Drivers::SiteDriver.main_text(@doc)
+      phrases.each do |phrase|
+        refute_match(/#{Regexp.escape(phrase)}/i, body,
+          "Expected #{@current_page} not to include internal-decision wording #{phrase.inspect}")
+      end
+    end
+
     def see_path_groups(expected_groups)
       groups = Drivers::SiteDriver.path_groups(@doc)
       assert_equal expected_groups.size, groups.size,

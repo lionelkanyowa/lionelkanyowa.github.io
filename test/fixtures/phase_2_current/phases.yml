@@ -3,14 +3,14 @@
   status: done
   track: core
   expected: March 2027
-  summary: Linux from the ground up, then Docker after the exam.
+  summary: Linux from the ground up, then Docker, while studying for the LFCS.
   goals: [LFCS]
 - id: 2
   title: Networking
   status: current
   track: core
   expected: July 2027
-  summary: Fundamentals, practiced on a lab network I design and build myself. Sitting a CCNA is a later decision, not a promise.
+  summary: Learning network fundamentals by designing and building my own home lab, while studying for the CCNA.
   goals: []
 - id: 3
   title: Scripting, automation and infrastructure as code
@@ -23,8 +23,8 @@
   title: Azure
   status: upcoming
   track: specialty
-  summary: Azure administration, then one more exam chosen by what the target roles ask for.
-  goals: [AZ-104, AZ-305 or SC-500]
+  summary: Azure administration, while studying for AZ-104.
+  goals: [AZ-104]
 - id: 5
   title: Kubernetes
   status: upcoming
@@ -35,5 +35,5 @@
   title: Platform and SRE
   status: upcoming
   track: specialty
-  summary: This is also when I start applying, with the projects from every phase behind me.
+  summary: Platform and SRE work, with the projects from every earlier phase behind me.
   goals: [CNPE]

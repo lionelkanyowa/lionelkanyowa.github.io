@@ -217,6 +217,7 @@ module Acceptance
               status_word: item.at_css(".phase__meta .status")&.text&.strip,
               date: item.at_css(".phase__window")&.text&.gsub(/\s+/, " ")&.strip,
               title: item.at_css(".phase__body h3")&.text&.gsub(/\s+/, " ")&.strip,
+              summary: item.at_css(".phase__body p")&.text&.gsub(/\s+/, " ")&.strip,
               full_text: item.text.gsub(/\s+/, " ").strip,
               goals: item.css(".goal").map do |g|
                 {
