@@ -342,6 +342,20 @@ module Acceptance
           File.read(full_path)
         end
 
+        TEXT_EXTENSIONS = %w[.html .xml .css .js .svg .txt .json].freeze
+
+        def built_text_files(site_dir)
+          Dir.glob(File.join(site_dir, "**", "*")).sort.filter_map do |full_path|
+            next unless File.file?(full_path)
+            next unless TEXT_EXTENSIONS.include?(File.extname(full_path).downcase)
+
+            {
+              path: full_path.delete_prefix("#{site_dir}/"),
+              raw: File.read(full_path)
+            }
+          end
+        end
+
         def built_pages_feed_and_sitemap(site_dir)
           html_files = Dir.glob(File.join(site_dir, "**", "*.html")).sort
           xml_files = %w[feed.xml sitemap.xml].map { |f| File.join(site_dir, f) }

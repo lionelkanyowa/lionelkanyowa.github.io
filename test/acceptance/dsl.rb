@@ -473,6 +473,20 @@ module Acceptance
       end
     end
 
+    def see_no_course_provider_anywhere_in_built_site
+      files = Drivers::SiteDriver.built_text_files(@site_dir)
+      refute_empty files, "Expected built text files in #{@site_dir}"
+
+      provider_pattern = /launch ?school|launchschool|launch-school|lsbot/i
+      course_code_pattern = /\b(?:RB|PY|JS|LS|TS)\d{3}\b/
+      files.each do |file|
+        refute_match provider_pattern, file[:raw],
+          "Expected #{file[:path]} not to name the course provider or chatbot"
+        refute_match course_code_pattern, file[:raw],
+          "Expected #{file[:path]} not to contain old course codes"
+      end
+    end
+
     def see_posts_neutralized(expected_day_facts)
       provider_pattern = /launch ?school|launchschool|launch-school|lsbot/i
 
