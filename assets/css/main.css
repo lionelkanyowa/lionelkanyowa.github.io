@@ -487,6 +487,14 @@ main { display: block; }
 .pager__next { text-align: right; }
 @media (max-width: 767px) { .pager__next { text-align: left; } }
 
+/* ---------- About ---------- */
+
+.using { list-style: none; border-top: 1px solid var(--line); max-width: 760px; }
+.using li { display: grid; gap: 4px 24px; padding: var(--s4) 0; border-bottom: 1px solid var(--line); }
+@media (min-width: 768px) { .using li { grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; } }
+.using__name { font-weight: 600; }
+.using__desc { color: var(--muted); }
+
 /* ---------- Empty states and Writing ---------- */
 
 .empty {

@@ -346,6 +346,51 @@ module Acceptance
         "Expected Projects empty state not to show a GitHub-link button"
     end
 
+    def see_redirect_to(target_path:, canonical:, link_text:)
+      details = Drivers::SiteDriver.redirect_page_details(@doc)
+      assert_match(/\A0;\s*url=#{Regexp.escape(target_path)}\z/i, details[:refresh].to_s,
+        "Expected meta refresh to #{target_path.inspect}, got #{details[:refresh].inspect}")
+      assert_equal canonical, details[:canonical],
+        "Expected canonical URL #{canonical.inspect}, got #{details[:canonical].inspect}"
+      assert_includes details[:robots].to_s.downcase, "noindex",
+        "Expected redirect page to be marked noindex, got #{details[:robots].inspect}"
+      assert_equal target_path, details[:link_href],
+        "Expected visible link to point to #{target_path.inspect}"
+      assert_equal link_text, details[:link_text],
+        "Expected visible link text #{link_text.inspect}, got #{details[:link_text].inspect}"
+      refute details[:has_shell], "Expected redirect page to have no header, strip, or footer"
+    end
+
+    def see_about_facts_and_using_now(facts:, credit:, using_includes:, forbidden_headings:, forbidden_terms:)
+      body = Drivers::SiteDriver.main_text(@doc)
+      facts.each do |fact|
+        assert_match(/#{Regexp.escape(fact)}/i, body,
+          "Expected About page to include #{fact.inspect}")
+      end
+
+      captions = @doc.css("main figcaption").map { |c| c.text.gsub(/\s+/, " ").strip }
+      assert_includes captions, credit,
+        "Expected About portrait to carry credit #{credit.inspect}, got #{captions.inspect}"
+
+      using = Drivers::SiteDriver.about_using_section(@doc)
+      refute_nil using, "Expected a 'What I'm using now' section on About"
+      assert_equal "What I'm using now", using[:heading]
+      assert_equal 1, using[:items].size,
+        "Expected 1 row in 'What I'm using now', got #{using[:items].inspect}"
+      assert_includes using[:items].first, using_includes,
+        "Expected 'What I'm using now' to mention #{using_includes.inspect}, got #{using[:items].first.inspect}"
+
+      headings = Drivers::SiteDriver.about_headings(@doc)
+      forbidden_headings.each do |forbidden|
+        refute headings.any? { |h| h.casecmp?(forbidden) },
+          "Expected About not to have a section labelled #{forbidden.inspect}"
+      end
+      forbidden_terms.each do |term|
+        refute_match(/#{Regexp.escape(term)}/i, body,
+          "Expected About not to include #{term.inspect}")
+      end
+    end
+
     def see_posts_neutralized(expected_day_facts)
       provider_pattern = /launch ?school|launchschool|launch-school|lsbot/i
 

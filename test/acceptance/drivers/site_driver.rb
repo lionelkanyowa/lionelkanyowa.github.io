@@ -219,6 +219,46 @@ module Acceptance
           doc.css("main a").map { |a| a["href"] }
         end
 
+        def redirect_page_details(doc)
+          {
+            refresh: doc.at_css("meta[http-equiv='refresh']")&.[]("content"),
+            canonical: doc.at_css("link[rel='canonical']")&.[]("href"),
+            robots: doc.at_css("meta[name='robots']")&.[]("content"),
+            link_href: doc.at_css("a")&.[]("href"),
+            link_text: doc.at_css("a")&.text&.gsub(/\s+/, " ")&.strip,
+            has_shell: !doc.at_css("header.site-header, .now-strip, footer.site-footer").nil?
+          }
+        end
+
+        def about_using_section(doc)
+          heading = doc.at_css("main #using-title")
+          return nil unless heading
+
+          section = heading.parent
+          {
+            heading: heading.text.gsub(/\s+/, " ").strip,
+            items: section.css(".using li").map { |li| li.text.gsub(/\s+/, " ").strip }
+          }
+        end
+
+        def about_headings(doc)
+          doc.css("main h1, main h2, main h3").map { |h| h.text.gsub(/\s+/, " ").strip }
+        end
+
+        def about_portraits(doc)
+          doc.css("main figure.portrait").map do |fig|
+            img = fig.at_css("img")
+            {
+              src: img&.[]("src"),
+              alt: img&.[]("alt"),
+              width: img&.[]("width"),
+              height: img&.[]("height"),
+              loading: img&.[]("loading"),
+              caption: fig.at_css("figcaption")&.text&.gsub(/\s+/, " ")&.strip
+            }
+          end
+        end
+
         def writing_essays(doc)
           doc.css("main .essays .essay").map do |item|
             link = item.at_css("h3 a")
