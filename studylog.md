@@ -1,31 +1,32 @@
 ---
 layout: default
-title: Study Log
+title: Journal
 permalink: /studylog/
-description: A weekly record of Launch School study — what clicked, what didn't, and what I'm carrying into the next week.
+description: Short entries about what I'm learning and building.
 ---
 
-<section class="about-hero">
-  <div class="wrap">
-    <h1 class="about-title">Weekly study log</h1>
-    <p class="about-stand">A record of what I'm studying, now published weekly. The earliest entries capture individual sessions; each new post collects what changed in my understanding and what comes next.</p>
+<div class="wrap">
+  <div class="page-head">
+    <h1>Journal</h1>
+    <p class="intro">Short entries about what I'm learning and building. Older posts stay here as a record; newer ones will sit alongside them.</p>
   </div>
-</section>
-
-<section class="block">
-  <div class="wrap">
-    <div class="entries">
-      {% for post in site.posts %}
-      <a class="entry" href="{{ post.url | relative_url }}">
-        <span class="edate">{{ post.date | date: "%b %-d, %Y" }}</span>
+  {% assign posts_by_month = site.posts | group_by_exp: "post", "post.date | date: '%Y-%m'" %}
+  {% for month in posts_by_month %}
+  {% assign first_post = month.items | first %}
+  {% assign count = month.items.size %}
+  <section class="log-group" aria-labelledby="m-{{ month.name }}">
+    <h2 class="log-month" id="m-{{ month.name }}">{{ first_post.date | date: "%B %Y" }} · {{ count }} {% if count == 1 %}entry{% else %}entries{% endif %}</h2>
+    <ol class="log" reversed>
+      {% for post in month.items %}
+      <li class="entry">
+        <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%-d %b %Y" }}</time>
         <div>
-          <h2>{{ post.title }}</h2>
-          <p>{{ post.excerpt | strip_html | strip_newlines | truncate: 180 }}</p>
+          <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+          <p class="entry__excerpt">{{ post.excerpt | strip_html | strip_newlines }}</p>
         </div>
-      </a>
-      {% else %}
-      <p class="text-muted">The first entries are on the way. Check back soon.</p>
+      </li>
       {% endfor %}
-    </div>
-  </div>
-</section>
+    </ol>
+  </section>
+  {% endfor %}
+</div>

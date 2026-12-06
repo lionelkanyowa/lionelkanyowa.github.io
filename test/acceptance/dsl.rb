@@ -179,6 +179,38 @@ module Acceptance
       end
     end
 
+    def see_journal_entries_newest_first(expected_entries)
+      entries = Drivers::SiteDriver.journal_entries(@doc)
+      assert_equal expected_entries.size, entries.size,
+        "Expected #{expected_entries.size} journal entries, got #{entries.size}"
+
+      expected_entries.each_with_index do |(expected_date, expected_href), idx|
+        entry = entries[idx]
+        assert_equal expected_date, entry[:date],
+          "Expected entry #{idx + 1} date #{expected_date.inspect}, got #{entry[:date].inspect}"
+        assert_equal expected_href, entry[:href],
+          "Expected entry #{idx + 1} link #{expected_href.inspect}, got #{entry[:href].inspect}"
+
+        post_doc = Drivers::SiteDriver.read_path(@site_dir, expected_href)
+        refute_nil post_doc.at_css("main h1"), "Expected #{expected_href} to open as a built post page"
+      end
+    end
+
+    def see_excerpts_from_opening_lines(expected_excerpts)
+      by_href = Drivers::SiteDriver.journal_entries(@doc).each_with_object({}) { |e, h| h[e[:href]] = e }
+      expected_excerpts.each do |href, expected_snippet|
+        entry = by_href[href]
+        refute_nil entry, "Expected journal entry for #{href}"
+        assert_includes entry[:excerpt].to_s, expected_snippet,
+          "Expected excerpt for #{href} to include #{expected_snippet.inspect}, got #{entry[:excerpt].inspect}"
+      end
+    end
+
+    def see_no_weekly_cadence_promise
+      text = Drivers::SiteDriver.main_text(@doc)
+      refute_match(/\bweekly\b/i, text, "Expected journal index not to promise weekly posts")
+    end
+
     def see_path_groups(expected_groups)
       groups = Drivers::SiteDriver.path_groups(@doc)
       assert_equal expected_groups.size, groups.size,

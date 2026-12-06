@@ -3,7 +3,7 @@ layout: post
 title: "Starting the Variables chapter, and switching notes to Notion"
 date: 2026-08-12 20:00:00 -0400
 tags: [launch-school, ruby]
-excerpt: "Working through the Variables chapter — variable scope, blocks, and Ruby's method definitions — and moving my Q&A notes to Notion so I can write Markdown directly."
+excerpt: "Today I started working through the \"Variables\" chapter. It was a pretty smooth read, thanks to my previous experience with Python."
 ---
 
 Today I started working through the "Variables" chapter. It was a pretty smooth read,

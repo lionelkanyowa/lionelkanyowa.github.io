@@ -3,7 +3,7 @@ layout: post
 title: "Sharpening my flashcard workflow with LSBot"
 date: 2026-08-14 20:00:00 -0400
 tags: [launch-school, ruby]
-excerpt: "Finishing the Variables chapter and refining my flashcard questions and answers with LSBot (prompts included), plus a good conversation with a fellow Ruby student about the track."
+excerpt: "Today I started my study session by finishing the final exercise from the Variables chapter with relative ease."
 ---
 
 Today I started my study session by finishing the final exercise from the Variables chapter

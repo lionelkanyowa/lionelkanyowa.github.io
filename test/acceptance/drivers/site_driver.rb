@@ -199,6 +199,31 @@ module Acceptance
           doc.css("footer.site-footer a[href^='mailto:']").map { |a| a["href"] }
         end
 
+        def journal_entries(doc)
+          doc.css("main .log .entry").map do |entry|
+            link = entry.at_css("h3 a")
+            {
+              date: entry.at_css("time")&.text&.gsub(/\s+/, " ")&.strip,
+              title: link&.text&.gsub(/\s+/, " ")&.strip,
+              href: link&.[]("href"),
+              excerpt: entry.at_css(".entry__excerpt")&.text&.gsub(/\s+/, " ")&.strip
+            }
+          end
+        end
+
+        def journal_month_headings(doc)
+          doc.css("main .log-month").map { |h| h.text.gsub(/\s+/, " ").strip }
+        end
+
+        def read_path(site_dir, url_path)
+          rel = url_path.sub(%r{\A/}, "")
+          rel = File.join(rel, "index.html") if rel.end_with?("/") || rel.empty?
+          full_path = File.join(site_dir, rel)
+          raise "Built page not found for #{url_path}: #{full_path}" unless File.exist?(full_path)
+
+          Nokogiri::HTML5.parse(File.read(full_path))
+        end
+
         def path_groups(doc)
           doc.css("main .journey-group").map do |group|
             {

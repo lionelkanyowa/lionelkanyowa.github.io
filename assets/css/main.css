@@ -428,6 +428,22 @@ main { display: block; }
 .after-six { max-width: 62ch; padding-top: var(--s4); }
 @media (min-width: 900px) { .after-six { margin-left: calc(28px + 210px + 2 * var(--s5)); } }
 
+/* ---------- Journal ---------- */
+
+.log-group + .log-group { margin-top: var(--s7); }
+.log-month { font-family: var(--mono); font-size: var(--fs-label); font-weight: 400; color: var(--muted); margin: 0; padding: 0 0 var(--s2); }
+.log { list-style: none; border-top: 1px solid var(--line); }
+.entry { position: relative; display: grid; gap: 4px 24px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+@media (min-width: 768px) { .entry { grid-template-columns: 120px minmax(0, 1fr); } }
+.entry time { font-family: var(--mono); font-size: var(--fs-label); color: var(--muted); padding-top: 3px; }
+.entry h3 { font-size: 1.1875rem; font-weight: 500; line-height: 1.35; }
+.entry h3 a { color: var(--ink); text-decoration: none; }
+.entry h3 a::after { content: ""; position: absolute; inset: 0; }
+.entry:hover h3 a { color: var(--now); }
+.entry h3 a:focus-visible { outline: none; }
+.entry:focus-within { outline: 2px solid var(--now); outline-offset: 2px; border-radius: 2px; }
+.entry__excerpt { color: var(--muted); font-size: var(--fs-small); margin: 6px 0 0; max-width: 64ch; }
+
 /* ---------- Footer ---------- */
 
 .site-footer { border-top: 1px solid var(--line); margin-top: var(--s9); padding: var(--s7) 0 var(--s6); }

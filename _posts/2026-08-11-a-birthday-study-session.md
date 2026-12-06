@@ -3,7 +3,7 @@ layout: post
 title: "A birthday study session, and finishing the chapter"
 date: 2026-08-11 15:00:00 -0400
 tags: [launch-school, ruby]
-excerpt: "A relaxed birthday spent partly at Launch School — finishing the chapter with end-of-chapter questions, an active recall session, and a positive review from LSBot."
+excerpt: "Today was a relaxed but special day: it was my birthday! I took the day off work and still managed to spend a couple of hours studying."
 ---
 
 Today was a relaxed but special day: it was my birthday! I took the day off work and still
