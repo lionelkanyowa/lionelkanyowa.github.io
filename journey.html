@@ -37,6 +37,7 @@ description: Six phases from Linux, networking, and automation through Azure, Ku
         <div class="phase__meta">
           <span class="phase__num">Phase {% if phase.id < 10 %}0{% endif %}{{ phase.id }}</span>
           <span class="{{ status_class }}">{{ status_word }}</span>
+          {% if phase.expected %}<span class="phase__window">Expected {{ phase.expected }}</span>{% endif %}
         </div>
         <div class="phase__body">
           <h3>{{ phase.title }}</h3>

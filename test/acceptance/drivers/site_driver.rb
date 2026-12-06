@@ -69,6 +69,10 @@ module Acceptance
           doc.at_css("main")&.text&.gsub(/\s+/, " ")&.strip.to_s
         end
 
+        def body_text(doc)
+          doc.at_css("body")&.text&.gsub(/\s+/, " ")&.strip.to_s
+        end
+
         def headline(doc)
           doc.at_css("main h1")&.text&.gsub(/\s+/, " ")&.strip
         end
@@ -81,6 +85,7 @@ module Acceptance
             has_now_light: !panel.at_css(".light.light--now").nil?,
             status_word: panel.at_css(".status.status--now")&.text&.strip,
             heading: panel.at_css("h3")&.text&.gsub(/\s+/, " ")&.strip,
+            window: panel.at_css(".now__window")&.text&.gsub(/\s+/, " ")&.strip,
             text: panel.text.gsub(/\s+/, " ").strip
           }
         end
@@ -127,6 +132,7 @@ module Acceptance
               status_word: item.at_css(".phase__meta .status")&.text&.strip,
               date: item.at_css(".phase__window")&.text&.gsub(/\s+/, " ")&.strip,
               title: item.at_css(".phase__body h3")&.text&.gsub(/\s+/, " ")&.strip,
+              full_text: item.text.gsub(/\s+/, " ").strip,
               goals: item.css(".goal").map do |g|
                 {
                   label: g.at_css(".goal__k")&.text&.strip,

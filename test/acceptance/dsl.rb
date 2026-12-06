@@ -115,5 +115,39 @@ module Acceptance
       refute_match(/\b(earned|passed|certified)\b/i, body,
         "Expected path page not to claim any exam is earned, passed, or certified")
     end
+
+    def see_phase_dates(expected_by_phase)
+      phases = Drivers::SiteDriver.path_phases(@doc).each_with_object({}) { |p, h| h[p[:id]] = p }
+      month_year = /\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4}\b/i
+
+      expected_by_phase.each do |id, expected_date|
+        phase = phases[id]
+        refute_nil phase, "Expected phase #{id} on the path"
+        if expected_date
+          assert_equal expected_date, phase[:date],
+            "Expected phase #{id} date to be #{expected_date.inspect}, got #{phase[:date].inspect}"
+        else
+          assert_nil phase[:date], "Expected phase #{id} to show no date, got #{phase[:date].inspect}"
+          refute_match month_year, phase[:full_text],
+            "Expected phase #{id} not to contain a date in #{phase[:full_text].inspect}"
+        end
+      end
+    end
+
+    def see_home_expected_date(expected_date)
+      panel = Drivers::SiteDriver.home_now_panel(@doc)
+      refute_nil panel, "Expected a Now panel on home"
+      assert_equal expected_date, panel[:window],
+        "Expected Home Now panel date to be #{expected_date.inspect}, got #{panel[:window].inspect}"
+    end
+
+    def see_no_start_dates_or_ranges
+      text = Drivers::SiteDriver.body_text(@doc)
+      forbidden = /\b(?:to about|from about|about 16|november 2026|february 2027|mid-february|june 2027|july to november)\b/i
+      refute_match forbidden, text,
+        "Expected no start date or date range phrasing on #{@current_page}"
+      refute_match(/\b20\d{2}\s*(?:to|–|-)\s*(?:about\s+)?(?:[A-Z][a-z]+\s+)?20\d{2}\b/i, text,
+        "Expected no date range on #{@current_page}")
+    end
   end
 end
