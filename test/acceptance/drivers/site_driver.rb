@@ -211,8 +211,12 @@ module Acceptance
           end
         end
 
-        def writing_empty_note(doc)
+        def empty_state_note(doc)
           doc.at_css("main .empty")&.text&.gsub(/\s+/, " ")&.strip
+        end
+
+        def main_links(doc)
+          doc.css("main a").map { |a| a["href"] }
         end
 
         def writing_essays(doc)

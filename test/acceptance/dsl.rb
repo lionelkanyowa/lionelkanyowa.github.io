@@ -285,7 +285,7 @@ module Acceptance
     end
 
     def see_writing_empty_state(expected_snippet)
-      note = Drivers::SiteDriver.writing_empty_note(@doc)
+      note = Drivers::SiteDriver.empty_state_note(@doc)
       refute_nil note, "Expected an empty-state panel on Writing"
       assert_includes note, expected_snippet,
         "Expected Writing empty state to include #{expected_snippet.inspect}, got #{note.inspect}"
@@ -326,6 +326,24 @@ module Acceptance
       assert_equal expected_url, card[:title_href], "Expected video title to link to #{expected_url}"
       assert_equal title, card[:title], "Expected video title #{title.inspect}, got #{card[:title].inspect}"
       assert_equal meta, card[:meta], "Expected video meta #{meta.inspect}, got #{card[:meta].inspect}"
+    end
+
+    def see_projects_empty_state(label:, note:, forbidden_terms:)
+      empty_text = Drivers::SiteDriver.empty_state_note(@doc)
+      refute_nil empty_text, "Expected an empty-state panel on Projects"
+      assert_includes empty_text, label,
+        "Expected Projects empty state to include #{label.inspect}, got #{empty_text.inspect}"
+      assert_includes empty_text, note,
+        "Expected Projects empty state to include #{note.inspect}, got #{empty_text.inspect}"
+
+      body = Drivers::SiteDriver.main_text(@doc)
+      forbidden_terms.each do |term|
+        refute_match(/#{Regexp.escape(term)}/i, body,
+          "Expected Projects not to list invented projects, hardware, or tools (#{term.inspect})")
+      end
+
+      refute Drivers::SiteDriver.main_links(@doc).any? { |href| href.to_s.include?("github.com") },
+        "Expected Projects empty state not to show a GitHub-link button"
     end
 
     def see_posts_neutralized(expected_day_facts)
