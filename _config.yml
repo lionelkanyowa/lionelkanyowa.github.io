@@ -5,7 +5,7 @@ url: "https://lionelkanyowa.com"
 
 # Social / SEO (jekyll-seo-tag)
 twitter:
-  username: layoiscoding
+  username: lionelkanyowa
   card: summary_large_image
 
 # Personal Information
@@ -14,9 +14,9 @@ author:
   linkedin: lionel-kanyowa
   github: lionelkanyowa
   medium: lionelkanyowa
-  instagram: layoiscoding
+  instagram: lionelkanyowa
   youtube: lionelkanyowa
-  twitter: layoiscoding
+  twitter: lionelkanyowa
   location: "Michigan"
 
 # Build Settings

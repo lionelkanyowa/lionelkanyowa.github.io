@@ -13,8 +13,8 @@ class FooterTest < AcceptanceTest
       profiles: {
         "GitHub" => "https://github.com/lionelkanyowa",
         "LinkedIn" => "https://linkedin.com/in/lionel-kanyowa",
-        "X" => "https://x.com/layoiscoding",
-        "Instagram" => "https://www.instagram.com/layoiscoding/",
+        "X" => "https://x.com/lionelkanyowa",
+        "Instagram" => "https://www.instagram.com/lionelkanyowa/",
         "YouTube" => "https://www.youtube.com/@lionelkanyowa",
         "Medium" => "https://medium.com/@lionelkanyowa"
       }
