@@ -3,7 +3,7 @@
 {% if current_phase %}
 <div class="now-strip" data-phase-id="{{ current_phase.id }}" data-status="current">
   <div class="wrap">
-    <span class="status status--now"><span class="light light--now" aria-hidden="true"></span>Now</span>
+    <span class="status status--now">{% include phase-light.html state="now" %}Now</span>
     <span><strong>Phase {{ current_phase.id }} of {{ phases.size }}</strong> · {{ current_phase.title }}</span>
     {% if current_phase.expected %}<span>Expected {{ current_phase.expected }}</span>{% endif %}
   </div>

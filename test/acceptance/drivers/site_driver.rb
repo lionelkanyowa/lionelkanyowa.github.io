@@ -60,6 +60,54 @@ module Acceptance
             text: strip.text.gsub(/\s+/, " ").strip
           }
         end
+
+        def header_brand(doc)
+          doc.at_css("header.site-header .brand")&.text&.gsub(/\s+/, " ")&.strip
+        end
+
+        def main_text(doc)
+          doc.at_css("main")&.text&.gsub(/\s+/, " ")&.strip.to_s
+        end
+
+        def headline(doc)
+          doc.at_css("main h1")&.text&.gsub(/\s+/, " ")&.strip
+        end
+
+        def home_now_panel(doc)
+          panel = doc.at_css("main .panel .now")
+          return nil unless panel
+
+          {
+            has_now_light: !panel.at_css(".light.light--now").nil?,
+            status_word: panel.at_css(".status.status--now")&.text&.strip,
+            heading: panel.at_css("h3")&.text&.gsub(/\s+/, " ")&.strip,
+            text: panel.text.gsub(/\s+/, " ").strip
+          }
+        end
+
+        def route_phase(doc, id)
+          item = doc.at_css("main .route [data-phase-id='#{id}']")
+          return nil unless item
+
+          {
+            status_attr: item["data-status"],
+            has_now_light: !item.at_css(".light.light--now").nil?,
+            status_word: item.at_css(".status")&.text&.strip,
+            title: item.at_css(".route__title")&.text&.gsub(/\s+/, " ")&.strip
+          }
+        end
+
+        def home_doorways(doc)
+          doc.css("main .doors .door").each_with_object({}) do |door, map|
+            link = door.at_css("a")
+            next unless link
+
+            map[link.text.gsub(/\s+/, " ").strip] = {
+              href: link["href"],
+              meta: door.at_css(".label")&.text&.gsub(/\s+/, " ")&.strip
+            }
+          end
+        end
       end
     end
   end

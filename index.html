@@ -1,118 +1,164 @@
 ---
 layout: default
 title: Home
-description: Network and systems administrator expanding into software engineering through Launch School. A study log, longer writing, and videos from the journey.
+description: Network and systems administrator working toward infrastructure engineering. A journal, videos, and project write-ups as they land.
 ---
 
-<section class="hero">
-  <div class="wrap hero-grid">
+{% assign phases = site.data.phases %}
+{% assign current_phase = phases | where: "status", "current" | first %}
+{% assign done_phases = phases | where: "status", "done" %}
+{% assign last_done_id = done_phases | map: "id" | last %}
+{% assign next_phase = nil %}
+{% assign seen_current = false %}
+{% for p in phases %}
+  {% if p.status == "current" %}
+    {% assign seen_current = true %}
+  {% elsif seen_current and p.status == "upcoming" and next_phase == nil %}
+    {% assign next_phase = p %}
+  {% endif %}
+{% endfor %}
+{% assign core_phases = phases | where: "track", "core" %}
+{% assign specialty_phases = phases | where: "track", "specialty" %}
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__grid">
     <div>
-      <p class="eyebrow">Launch School · Ruby track</p>
-      <h1 class="hero-title">I'm learning to build software, <em>in the open</em>.</h1>
-      <p class="hero-lede">
-        I'm Lionel, a network and systems administrator expanding into software engineering through
-        mastery-based study. Infrastructure is where I started; software engineering is
-        where I'm growing.
-      </p>
-      {% assign now_course = site.data.curriculum.prep | where: "status", "current" | first %}
-      {% unless now_course %}
-        {% for branch in site.data.curriculum.core %}
-          {% assign now_course = branch.courses | where: "status", "current" | first %}
-          {% if now_course %}{% break %}{% endif %}
-        {% endfor %}
-      {% endunless %}
-      {% if now_course %}
-      <p class="now-line"><span class="now-label">Now studying</span> <span class="code">{{ now_course.code }}</span> {{ now_course.title }}</p>
-      {% endif %}
-      <div class="cta-row">
-        <a class="btn primary" href="{{ '/journey/' | relative_url }}">Follow the journey &rarr;</a>
+      <p class="eyebrow">Network and systems administration</p>
+      <h1 id="hero-title">I run systems for a living, and I'm studying to get better at it.</h1>
+      <p class="lede">I'm Lionel, a network and systems administrator at a nonprofit in Michigan. I'm working toward becoming a well-rounded infrastructure engineer — someone who can say, of the systems they run, that they built them, they run them, and they know how they fail.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="{{ '/journey/' | relative_url }}">See the journey</a>
+        <a class="textlink" href="{{ '/about/' | relative_url }}">About <span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </div>
-
-    <aside class="hero-aside">
-      <img class="hero-avatar" src="{{ '/assets/images/lionel-about-560.jpg' | relative_url }}"
+    <figure class="portrait">
+      <img src="{{ '/assets/images/lionel-about-560.jpg' | relative_url }}"
            srcset="{{ '/assets/images/lionel-about-560.jpg' | relative_url }} 560w, {{ '/assets/images/lionel-about.jpg' | relative_url }} 1067w"
-           sizes="260px"
-           alt="Portrait of Lionel Kanyowa smiling in a cafe"
-           width="560" height="840" loading="eager">
-    </aside>
+           sizes="(max-width: 1023px) 220px, 280px"
+           width="560" height="840" fetchpriority="high"
+           alt="Lionel Kanyowa smiling at a wooden counter, a camera and a coffee cup in front of him.">
+      <figcaption>Photo by Anthony Isensee.</figcaption>
+    </figure>
   </div>
 </section>
 
-<section class="block">
+<section class="section" aria-labelledby="now-title">
   <div class="wrap">
-    <div class="sec-head">
-      <h2>Latest from the study log</h2>
-      <p>Short reflections written after study sessions — the most current view of where I am and what I'm working through.</p>
-    </div>
-    <div class="home-log-list">
-      {% for post in site.posts limit:2 %}
-      <a class="home-log-row" href="{{ post.url | relative_url }}">
-        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
-        <div class="home-row-copy">
-          <h3>{{ post.title }}</h3>
-          <p>{{ post.excerpt | strip_html | truncatewords: 26 }}</p>
+    <h2 class="kicker" id="now-title">Now</h2>
+    <div class="panel">
+      {% if current_phase %}
+      <div class="now">
+        <div>
+          <p class="statusline">{% include phase-light.html state="now" %}<span class="status status--now">Now</span><span class="label">Phase {{ current_phase.id }} of {{ phases.size }}</span></p>
+          <h3>{{ current_phase.title }}</h3>
+          {% if current_phase.now_note %}
+          <p>{{ current_phase.now_note }}</p>
+          {% elsif current_phase.summary %}
+          <p>{{ current_phase.summary }}</p>
+          {% endif %}
+          {% if current_phase.expected %}
+          <div class="now__window"><span class="label">Expected {{ current_phase.expected }}</span></div>
+          {% endif %}
+          {% if current_phase.goals and current_phase.goals.size > 0 %}
+          <ul class="tags" aria-label="Goals, not yet earned">
+            {% for goal in current_phase.goals %}
+            <li class="goal"><span class="goal__k">Goal</span>{{ goal }}</li>
+            {% endfor %}
+          </ul>
+          {% endif %}
         </div>
-        <span class="row-arrow" aria-hidden="true">&rarr;</span>
-      </a>
-      {% else %}
-      <a class="home-log-row" href="{{ '/studylog/' | relative_url }}">
-        <span class="home-row-date">Soon</span>
-        <div class="home-row-copy">
-          <h3>First entries are on the way.</h3>
-          <p>The log starts as the Ruby track gets underway.</p>
+        {% if next_phase %}
+        <div class="now__next">
+          <p class="statusline">{% include phase-light.html state="next" %}<span class="status">Next</span><span class="label">Phase {{ next_phase.id }} of {{ phases.size }}</span></p>
+          <p>Next is Phase {{ next_phase.id }}, {{ next_phase.title }}. The full path is on the <a href="{{ '/journey/' | relative_url }}">Journey page</a>.</p>
         </div>
-        <span class="row-arrow" aria-hidden="true">&rarr;</span>
-      </a>
-      {% endfor %}
-    </div>
-    <div class="sec-foot"><a class="btn ghost" href="{{ '/studylog/' | relative_url }}">Read the full log &rarr;</a></div>
-  </div>
-</section>
-
-<section class="block">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Elsewhere on the site</h2>
-    </div>
-    <div class="home-links">
-      <a class="home-link" href="{{ '/journey/' | relative_url }}">
-        <div class="home-row-copy">
-          <h3>Journey</h3>
-          <p>The Launch School path, stage by stage — mastery over speed.</p>
-        </div>
-        <span class="row-arrow" aria-hidden="true">&rarr;</span>
-      </a>
-      <a class="home-link" href="{{ '/projects/' | relative_url }}">
-        <div class="home-row-copy">
-          <h3>Projects</h3>
-          <p>Home-lab, infrastructure, and software-engineering work.</p>
-        </div>
-        <span class="row-arrow" aria-hidden="true">&rarr;</span>
-      </a>
-      <a class="home-link" href="{{ '/videos/' | relative_url }}">
-        <div class="home-row-copy">
-          <h3>Videos</h3>
-          <p>Videos about what I'm learning and building.</p>
-        </div>
-        <span class="row-arrow" aria-hidden="true">&rarr;</span>
-      </a>
-      <a class="home-link" href="{{ '/about/' | relative_url }}">
-        <div class="home-row-copy">
-          <h3>About</h3>
-          <p>My background, what I'm learning, and how I approach the work.</p>
-        </div>
-        <span class="row-arrow" aria-hidden="true">&rarr;</span>
-      </a>
-      {% if site.data.articles and site.data.articles.size > 0 %}
-      <a class="home-link" href="{{ '/writing/' | relative_url }}">
-        <div class="home-row-copy">
-          <h3>Writing</h3>
-          <p>Longer essays published on Medium.</p>
-        </div>
-        <span class="row-arrow" aria-hidden="true">&rarr;</span>
-      </a>
+        {% endif %}
+      </div>
       {% endif %}
+      <div class="route-block">
+        <h3 class="vh">The six phases</h3>
+        <div class="route-groups">
+          {% assign track_keys = "core,specialty" | split: "," %}
+          {% for track_key in track_keys %}
+          {% assign group_phases = phases | where: "track", track_key %}
+          {% if group_phases.size > 0 %}
+          {% assign first_in_group = group_phases | first %}
+          {% assign last_in_group = group_phases | last %}
+          <div class="route-group" data-from-status="{{ last_in_group.status }}">
+            <p class="route-group__label">{% if track_key == "core" %}Core{% else %}Specialties{% endif %} · {% if first_in_group.id < 10 %}0{% endif %}{{ first_in_group.id }}–{% if last_in_group.id < 10 %}0{% endif %}{{ last_in_group.id }}</p>
+            <ol class="route" start="{{ first_in_group.id }}">
+              {% for phase in group_phases %}
+              {% if phase.status == "done" %}
+                {% if phase.id == last_done_id %}
+                  {% assign light_state = "done" %}
+                  {% assign status_class = "status status--done" %}
+                {% else %}
+                  {% assign light_state = "done-quiet" %}
+                  {% assign status_class = "status" %}
+                {% endif %}
+                {% assign status_word = "Done" %}
+              {% elsif phase.status == "current" %}
+                {% assign light_state = "now" %}
+                {% assign status_class = "status status--now" %}
+                {% assign status_word = "Now" %}
+              {% elsif next_phase and phase.id == next_phase.id %}
+                {% assign light_state = "next" %}
+                {% assign status_class = "status" %}
+                {% assign status_word = "Next" %}
+              {% else %}
+                {% assign light_state = "later" %}
+                {% assign status_class = "status status--later" %}
+                {% assign status_word = "Later" %}
+              {% endif %}
+              <li class="route__phase{% if phase.id == phases.first.id %} is-first{% endif %}{% if phase.id == phases.last.id %} is-last{% endif %}" data-phase-id="{{ phase.id }}" data-status="{{ phase.status }}">{% include phase-light.html state=light_state %}<span class="route__num">{% if phase.id < 10 %}0{% endif %}{{ phase.id }}</span><span class="route__title">{{ phase.title }}</span><span class="{{ status_class }}">{{ status_word }}</span></li>
+              {% endfor %}
+            </ol>
+          </div>
+          {% endif %}
+          {% endfor %}
+        </div>
+      </div>
     </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap two-up">
+    <div>
+      <h2 class="kicker" id="roles-title">Roles this path is built for</h2>
+      <ul class="tags">
+        <li class="role">DevOps</li>
+        <li class="role">platform</li>
+        <li class="role">SRE</li>
+        <li class="role">cloud</li>
+        <li class="role">networking</li>
+        <li class="role">cloud security</li>
+        <li class="role">systems-side data center work</li>
+      </ul>
+      <p class="roles-later">Later: being able to choose, build, and run the technology for my own businesses.</p>
+    </div>
+    <div>
+      <h2 class="kicker" id="how-title">How I work</h2>
+      <p class="measure">I don't mind spending extra time on a topic if it means I truly understand it. Learning isn't just about knowing that something works — it's about understanding why it works. I work one phase at a time, build things myself, and write up what broke and how I fixed it.</p>
+    </div>
+  </div>
+</section>
+
+{% assign now_count = phases | where: "status", "current" | size %}
+{% assign post_count = site.posts.size %}
+{% assign video_count = site.data.videos.size | default: 0 %}
+{% assign article_count = site.data.articles.size | default: 0 %}
+<section class="section" aria-labelledby="pages-title">
+  <div class="wrap">
+    <h2 class="kicker" id="pages-title">Pages</h2>
+    <ul class="doors">
+      <li class="door"><a href="{{ '/journey/' | relative_url }}">Journey</a><span class="label">{{ phases.size }} {% if phases.size == 1 %}phase{% else %}phases{% endif %}{% if now_count > 0 %} · {{ now_count }} now{% endif %}</span></li>
+      <li class="door"><a href="{{ '/studylog/' | relative_url }}">Journal</a><span class="label">{{ post_count }} {% if post_count == 1 %}entry{% else %}entries{% endif %}</span></li>
+      <li class="door"><a href="{{ '/videos/' | relative_url }}">Videos</a><span class="label">{{ video_count }} {% if video_count == 1 %}video{% else %}videos{% endif %}</span></li>
+      <li class="door"><a href="{{ '/projects/' | relative_url }}">Projects</a><span class="label">None published yet</span></li>
+      {% if article_count > 0 %}
+      <li class="door"><a href="{{ '/writing/' | relative_url }}">Writing</a><span class="label">Medium · {{ article_count }} {% if article_count == 1 %}essay{% else %}essays{% endif %}</span></li>
+      {% endif %}
+    </ul>
   </div>
 </section>
