@@ -487,6 +487,28 @@ main { display: block; }
 .pager__next { text-align: right; }
 @media (max-width: 767px) { .pager__next { text-align: left; } }
 
+/* ---------- Empty states and Writing ---------- */
+
+.empty {
+  background: var(--surface); border: 1px dashed var(--rule); border-radius: var(--radius-lg);
+  padding: var(--s6) var(--s5); max-width: 760px;
+}
+@media (min-width: 768px) { .empty { padding: var(--s7) var(--s6); } }
+.empty p { max-width: 56ch; }
+.empty .statusline { margin-bottom: var(--s4); }
+
+.essays { list-style: none; border-top: 1px solid var(--line); max-width: 760px; }
+.essay { position: relative; padding: 20px 0; border-bottom: 1px solid var(--line); display: grid; gap: 4px 24px; }
+@media (min-width: 768px) { .essay { grid-template-columns: 120px minmax(0, 1fr); } }
+.essay time { font-family: var(--mono); font-size: var(--fs-label); color: var(--muted); padding-top: 3px; }
+.essay h3 { font-size: 1.1875rem; font-weight: 500; line-height: 1.35; }
+.essay h3 a { color: var(--ink); text-decoration: none; }
+.essay h3 a::after { content: ""; position: absolute; inset: 0; }
+.essay:hover h3 a { color: var(--now); }
+.essay h3 a:focus-visible { outline: none; }
+.essay:focus-within { outline: 2px solid var(--now); outline-offset: 2px; border-radius: 2px; }
+.essay__where { font-family: var(--mono); font-size: var(--fs-tiny); color: var(--muted); margin-top: 6px; }
+
 /* ---------- Footer ---------- */
 
 .site-footer { border-top: 1px solid var(--line); margin-top: var(--s9); padding: var(--s7) 0 var(--s6); }

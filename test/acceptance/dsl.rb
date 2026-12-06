@@ -275,6 +275,44 @@ module Acceptance
       refute_match(/\bweekly\b/i, text, "Expected journal index not to promise weekly posts")
     end
 
+    def see_writing_hidden_from_navigation_home_and_footer
+      refute_includes Drivers::SiteDriver.header_nav_labels(@doc), "Writing",
+        "Expected Writing not to appear in the header navigation"
+      refute_includes Drivers::SiteDriver.home_doorways(@doc).keys, "Writing",
+        "Expected Writing not to appear in the home doorways when there are no articles"
+      refute_includes Drivers::SiteDriver.footer_page_links(@doc).keys, "Writing",
+        "Expected Writing not to appear in the footer Pages list when there are no articles"
+    end
+
+    def see_writing_empty_state(expected_snippet)
+      note = Drivers::SiteDriver.writing_empty_note(@doc)
+      refute_nil note, "Expected an empty-state panel on Writing"
+      assert_includes note, expected_snippet,
+        "Expected Writing empty state to include #{expected_snippet.inspect}, got #{note.inspect}"
+      assert_empty Drivers::SiteDriver.writing_essays(@doc),
+        "Expected no essay items on Writing when articles.yml is empty"
+    end
+
+    def see_writing_in_home_and_footer_but_not_header
+      refute_includes Drivers::SiteDriver.header_nav_labels(@doc), "Writing",
+        "Expected Writing never to appear in the header navigation"
+      doorway = Drivers::SiteDriver.home_doorways(@doc)["Writing"]
+      refute_nil doorway, "Expected Writing doorway on home when an article exists"
+      assert_equal "/writing/", doorway[:href]
+      footer_links = Drivers::SiteDriver.footer_page_links(@doc)
+      assert_equal "/writing/", footer_links["Writing"],
+        "Expected Writing link in footer Pages list when an article exists"
+    end
+
+    def see_writing_article(title:, href:)
+      essays = Drivers::SiteDriver.writing_essays(@doc)
+      assert_equal 1, essays.size, "Expected 1 essay listed on Writing, got #{essays.size}"
+      essay = essays.first
+      assert_equal title, essay[:title], "Expected essay title #{title.inspect}, got #{essay[:title].inspect}"
+      assert_equal href, essay[:href], "Expected essay link #{href.inspect}, got #{essay[:href].inspect}"
+      assert_includes essay[:where].to_s, "Medium", "Expected essay entry to indicate Medium"
+    end
+
     def see_posts_neutralized(expected_day_facts)
       provider_pattern = /launch ?school|launchschool|launch-school|lsbot/i
 

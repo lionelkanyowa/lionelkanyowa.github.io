@@ -23,7 +23,8 @@ module Acceptance
       }.freeze
 
       FIXTURES = {
-        phase_2_current: "phase_2_current"
+        phase_2_current: "phase_2_current",
+        one_article: "one_article"
       }.freeze
 
       @built_sites = {}
@@ -198,6 +199,32 @@ module Acceptance
 
         def footer_mailto_links(doc)
           doc.css("footer.site-footer a[href^='mailto:']").map { |a| a["href"] }
+        end
+
+        def header_nav_labels(doc)
+          doc.css("header.site-header nav a").map { |a| a.text.gsub(/\s+/, " ").strip }
+        end
+
+        def footer_page_links(doc)
+          doc.css("footer.site-footer nav a").each_with_object({}) do |a, map|
+            map[a.text.gsub(/\s+/, " ").strip] = a["href"]
+          end
+        end
+
+        def writing_empty_note(doc)
+          doc.at_css("main .empty")&.text&.gsub(/\s+/, " ")&.strip
+        end
+
+        def writing_essays(doc)
+          doc.css("main .essays .essay").map do |item|
+            link = item.at_css("h3 a")
+            {
+              date: item.at_css("time")&.text&.gsub(/\s+/, " ")&.strip,
+              title: link&.text&.gsub(/\s+/, " ")&.strip,
+              href: link&.[]("href"),
+              where: item.at_css(".essay__where")&.text&.gsub(/\s+/, " ")&.strip
+            }
+          end
         end
 
         def journal_entries(doc)

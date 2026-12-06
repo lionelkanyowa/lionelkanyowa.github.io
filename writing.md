@@ -2,36 +2,29 @@
 layout: default
 title: Writing
 permalink: /writing/
-description: Longer essays on learning deeply, the systems-to-software path, and lessons from the home lab. Published on Medium.
+description: Longer essays published on Medium as they land.
 ---
 
-<section class="about-hero">
-  <div class="wrap">
-    <h1 class="about-title">Longer writing</h1>
-    <p class="about-stand">Where the study log is the day-to-day, these are the essays I take time with — learning deeply, the systems-to-software path, and lessons from the home lab. Published on Medium.</p>
+<div class="wrap">
+  <div class="page-head">
+    <h1>Writing</h1>
   </div>
-</section>
-
-<section class="block">
-  <div class="wrap">
-    {% if site.data.articles and site.data.articles.size > 0 %}
-    <div class="writing">
-      {% for a in site.data.articles %}
-      <a class="post-link" href="{{ a.url }}" target="_blank" rel="noopener">
-        <span class="date">{{ a.date | date: "%Y · %m" }}</span>
-        <h2>{{ a.title }}</h2>
-        <span class="src">Medium &#8599;</span>
-      </a>
-      {% endfor %}
-    </div>
-    {% if site.author.medium %}
-    <div class="sec-foot"><a class="btn ghost" href="https://medium.com/@{{ site.author.medium }}" target="_blank" rel="noopener">Everything on Medium &rarr;</a></div>
-    {% endif %}
-    {% else %}
-    <div class="sec-head">
-      <h2>First articles are coming soon</h2>
-      <p>I'm keeping the day-to-day in the <a href="{{ '/studylog/' | relative_url }}">study log</a> for now. Longer essays will land here — and on Medium — as the journey gives me something worth taking time over.</p>
-    </div>
-    {% endif %}
+  {% if site.data.articles and site.data.articles.size > 0 %}
+  <ul class="essays">
+    {% for article in site.data.articles %}
+    <li class="essay">
+      <time datetime="{{ article.date | date: '%Y-%m-%d' }}">{{ article.date | date: "%-d %b %Y" }}</time>
+      <div>
+        <h3><a href="{{ article.url }}">{{ article.title | escape }}</a></h3>
+        <p class="essay__where">On Medium <span aria-hidden="true">↗</span></p>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <div class="empty" role="status">
+    <p class="statusline"><span class="label">Essays · 0 published</span></p>
+    <p>Longer essays will be published on Medium and listed here when the first one is up.</p>
   </div>
-</section>
+  {% endif %}
+</div>
