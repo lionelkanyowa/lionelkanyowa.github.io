@@ -498,6 +498,46 @@ module Acceptance
       end
     end
 
+    def see_dark_only_self_hosted_with_one_small_script_and_no_review_text
+      css = Drivers::SiteDriver.read_raw_file(@site_dir, "assets/css/main.css")
+      assert_includes css, "color-scheme: dark", "Expected stylesheet to declare dark color-scheme"
+      refute_match(/prefers-color-scheme:\s*light|data-theme/i, css,
+        "Expected stylesheet to be dark only with no light theme or theme switch")
+
+      pages = Drivers::SiteDriver.built_html_pages(@site_dir)
+      review_pattern = /\[VERIFY\]|\b(?:placeholder|lorem|mock|specimen)\b/i
+      pages.each do |page|
+        refute_match(/data-theme|theme-toggle/i, page[:attributes],
+          "Expected #{page[:path]} not to contain a theme switch")
+        refute_match review_pattern, page[:text],
+          "Expected #{page[:path]} not to contain review or placeholder text"
+      end
+
+      Drivers::SiteDriver.external_resource_urls(@site_dir).each do |rel_path, url|
+        assert_match(%r{\Ahttps://(?:lionelkanyowa\.com|i\.ytimg\.com)/}i, url,
+          "Expected #{rel_path} to load only self-hosted assets or i.ytimg.com thumbnails, found #{url}")
+      end
+
+      scripts = Drivers::SiteDriver.built_scripts(@site_dir)
+      assert_equal 1, scripts.size, "Expected 1 small script in assets/js, got #{scripts.inspect}"
+      assert_equal "assets/js/site.js", scripts.first[:path]
+      assert_operator scripts.first[:bytes], :<, 2048,
+        "Expected site.js to stay small (< 2 KB), got #{scripts.first[:bytes]} bytes"
+    end
+
+    def see_share_image_and_favicons
+      assert_equal [1200, 630], Drivers::SiteDriver.png_dimensions(@site_dir, "assets/images/og-image.png"),
+        "Expected assets/images/og-image.png to be 1200x630"
+      assert_equal [16, 16], Drivers::SiteDriver.png_dimensions(@site_dir, "assets/images/favicons/favicon-16x16.png")
+      assert_equal [32, 32], Drivers::SiteDriver.png_dimensions(@site_dir, "assets/images/favicons/favicon-32x32.png")
+      assert_equal [180, 180], Drivers::SiteDriver.png_dimensions(@site_dir, "assets/images/favicons/apple-touch-icon.png")
+
+      favicon_svg = Drivers::SiteDriver.read_raw_file(@site_dir, "favicon.svg")
+      assert_includes favicon_svg, "#0B1016", "Expected favicon.svg to use the new ground colour #0B1016"
+      assert_includes favicon_svg, "#3ED0C8", "Expected favicon.svg to use the new accent colour #3ED0C8"
+      refute_includes favicon_svg, "#9A4316", "Expected favicon.svg not to use the old orange colour"
+    end
+
     def see_posts_neutralized(expected_day_facts)
       provider_pattern = /launch ?school|launchschool|launch-school|lsbot/i
 

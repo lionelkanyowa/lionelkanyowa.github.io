@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180" role="img" aria-label="LK">
-  <rect width="180" height="180" fill="#9A4316"/>
-  <g transform="translate(50.04 36) scale(1.08)" fill="#F3EFE9">
-    <path fill-rule="evenodd" d="M0 0 H17 V83 H74 V100 H0 Z M0 38 L17 21 L17 69 L0 52 Z"/>
-    <path d="M0 45 L45 0 L65 0 L20 45 L58 83 L38 83 Z"/>
+  <rect width="180" height="180" fill="#0B1016"/>
+  <g transform="translate(18 18) scale(4.5)">
+    <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="6" fill="none" stroke="#2A3340" stroke-width="1.5"/>
+    <path d="M9.5 7.5V24.5H18" fill="none" stroke="#E8EDF2" stroke-width="2.4" stroke-linecap="square"/>
+    <path d="M15 7.5V19.5M23 7.5L15 15.5M18.6 12.2L23.2 24.5" fill="none" stroke="#3ED0C8" stroke-width="2.4" stroke-linecap="square"/>
   </g>
 </svg>

@@ -382,6 +382,44 @@ module Acceptance
           end
         end
 
+        def external_resource_urls(site_dir)
+          urls = []
+          Dir.glob(File.join(site_dir, "**", "*.html")).sort.each do |full_path|
+            rel_path = full_path.delete_prefix("#{site_dir}/")
+            doc = Nokogiri::HTML5.parse(File.read(full_path))
+            doc.css("link[rel='stylesheet'], link[rel='preload'], link[rel='preconnect'], script[src], img[src], iframe[src], source[src]").each do |node|
+              url = node["href"] || node["src"]
+              next unless url && url.match?(%r{\Ahttps?://}i)
+
+              urls << [rel_path, url]
+            end
+          end
+          css = read_raw_file(site_dir, "assets/css/main.css")
+          css.scan(/url\(\s*['"]?(https?:\/\/[^'")\s]+)['"]?\s*\)/i).flatten.each do |url|
+            urls << ["assets/css/main.css", url]
+          end
+          urls
+        end
+
+        def built_scripts(site_dir)
+          Dir.glob(File.join(site_dir, "assets", "js", "**", "*.js")).sort.map do |full_path|
+            {
+              path: full_path.delete_prefix("#{site_dir}/"),
+              bytes: File.size(full_path)
+            }
+          end
+        end
+
+        def png_dimensions(site_dir, rel_path)
+          full_path = File.join(site_dir, rel_path)
+          raise "Built PNG not found: #{full_path}" unless File.exist?(full_path)
+
+          header = File.binread(full_path, 24)
+          raise "Invalid PNG header in #{rel_path}" unless header.start_with?("\x89PNG\r\n\x1A\n".b)
+
+          header.byteslice(16, 8).unpack("NN")
+        end
+
         def feed_entries(site_dir)
           xml = Nokogiri::XML(read_raw_file(site_dir, "feed.xml"))
           xml.remove_namespaces!
