@@ -144,20 +144,19 @@ description: Network and systems administrator working toward infrastructure eng
   </div>
 </section>
 
-{% assign now_count = phases | where: "status", "current" | size %}
-{% assign post_count = site.posts.size %}
-{% assign video_count = site.data.videos.size | default: 0 %}
+{% assign count_words = "zero,one,two,three,four,five,six,seven,eight,nine,ten" | split: "," %}
+{% assign phase_count_word = count_words[phases.size] | default: phases.size %}
 {% assign article_count = site.data.articles.size | default: 0 %}
 <section class="section" aria-labelledby="pages-title">
   <div class="wrap">
     <h2 class="kicker" id="pages-title">Pages</h2>
     <ul class="doors">
-      <li class="door"><a href="{{ '/journey/' | relative_url }}">Journey</a><span class="label">{{ phases.size }} {% if phases.size == 1 %}phase{% else %}phases{% endif %}{% if now_count > 0 %} · {{ now_count }} now{% endif %}</span></li>
-      <li class="door"><a href="{{ '/studylog/' | relative_url }}">Journal</a><span class="label">{{ post_count }} {% if post_count == 1 %}entry{% else %}entries{% endif %}</span></li>
-      <li class="door"><a href="{{ '/videos/' | relative_url }}">Videos</a><span class="label">{{ video_count }} {% if video_count == 1 %}video{% else %}videos{% endif %}</span></li>
-      <li class="door"><a href="{{ '/projects/' | relative_url }}">Projects</a><span class="label">None published yet</span></li>
+      <li class="door"><a href="{{ '/journey/' | relative_url }}">Journey</a><span class="door__desc">The {{ phase_count_word }}-phase path I'm on.{% if current_phase %} Phase {{ current_phase.id }} in progress.{% endif %}</span></li>
+      <li class="door"><a href="{{ '/studylog/' | relative_url }}">Journal</a><span class="door__desc">Notes from the work, newest first.</span></li>
+      <li class="door"><a href="{{ '/videos/' | relative_url }}">Videos</a><span class="door__desc">Walkthroughs and updates on YouTube.</span></li>
+      <li class="door"><a href="{{ '/projects/' | relative_url }}">Projects</a><span class="door__desc">Nothing published yet. Coming as I build.</span></li>
       {% if article_count > 0 %}
-      <li class="door"><a href="{{ '/writing/' | relative_url }}">Writing</a><span class="label">Medium · {{ article_count }} {% if article_count == 1 %}essay{% else %}essays{% endif %}</span></li>
+      <li class="door"><a href="{{ '/writing/' | relative_url }}">Writing</a><span class="door__desc">Longer essays on Medium.</span></li>
       {% endif %}
     </ul>
   </div>

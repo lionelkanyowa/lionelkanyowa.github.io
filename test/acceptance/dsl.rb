@@ -84,7 +84,25 @@ module Acceptance
         entry = doorways[label]
         refute_nil entry, "Expected a #{label.inspect} doorway on home (found: #{doorways.keys.inspect})"
         assert_equal href, entry[:href], "Expected #{label} doorway to link to #{href.inspect}"
-        refute_empty entry[:meta].to_s, "Expected #{label} doorway to include a mono summary label"
+        refute_empty entry[:meta].to_s, "Expected #{label} doorway to include a description line"
+      end
+    end
+
+    def see_doorway_lines(expected_by_label)
+      doorways = Drivers::SiteDriver.home_doorways(@doc)
+      expected_by_label.each do |label, expected_line|
+        entry = doorways[label]
+        refute_nil entry, "Expected a #{label.inspect} doorway on home"
+        assert_equal expected_line, entry[:meta],
+          "Expected #{label} doorway line to be #{expected_line.inspect}, got #{entry[:meta].inspect}"
+      end
+    end
+
+    def see_no_bare_doorway_counts
+      doorways_text = Drivers::SiteDriver.home_doorways(@doc).values.map { |d| d[:meta] }.join(" ")
+      ["6 phases · 1 now", "7 entries", "1 video"].each do |bare_count|
+        refute_includes doorways_text, bare_count,
+          "Expected home doorways not to show bare count #{bare_count.inspect}"
       end
     end
 

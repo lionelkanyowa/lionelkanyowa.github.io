@@ -149,7 +149,7 @@ module Acceptance
 
             map[link.text.gsub(/\s+/, " ").strip] = {
               href: link["href"],
-              meta: door.at_css(".label")&.text&.gsub(/\s+/, " ")&.strip
+              meta: door.at_css(".door__desc, .label")&.text&.gsub(/\s+/, " ")&.strip
             }
           end
         end
