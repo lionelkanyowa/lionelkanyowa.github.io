@@ -178,8 +178,11 @@ The site uses the night-blue `LK` monogram (`_includes/brand-mark.html`): `L` in
 - `favicon.svg` drops the outer hairline square so the 16px and 32px icons stay legible.
 - `assets/images/favicons/apple-touch-icon.svg` keeps the hairline square on full-bleed
   `#0B1016` at 180×180.
-- `assets/images/og-image.svg` is a 1200×630 card with outlined IBM Plex Sans paths so
-  `rsvg-convert` reproduces it identically on any machine without installed fonts.
+- `assets/images/og-image.svg` is a 1200×630 card with outlined IBM Plex Sans paths
+  ("Lionel Kanyowa" and "Infrastructure engineering") so `rsvg-convert` reproduces it
+  identically on any machine without installed fonts. Public taglines, hero labels,
+  footers, share images, and meta descriptions say "Infrastructure engineering"; his
+  current job title appears only in the About story.
 
 Regenerate PNGs from the repository root after editing the SVGs:
 

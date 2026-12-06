@@ -26,6 +26,8 @@ Lionel — not an order-taker. That means:
 
 Lionel's personal site: a calm, dark-only portfolio and public journal documenting a
 six-phase path from network and systems administration toward infrastructure engineering.
+Public taglines, hero labels, footers, share images, and meta descriptions say
+"Infrastructure engineering"; his current job title appears only in the About story.
 The site shows where he is now (`_data/phases.yml`) and gathers the proof trail (journal
 entries, videos, and project write-ups as they land).
 
@@ -91,6 +93,9 @@ Tokens in `assets/css/main.css` (style through these custom properties; do not h
   course — use "KodeKloud" only.
 - **Never name the former course provider or its chatbot.**
 - **No lab gear or hardware terms** until Lionel explicitly introduces them.
+- **Tagline rule:** Public taglines, hero labels, footers, share images, and meta
+  descriptions say `"Infrastructure engineering"`. His current job title appears only in
+  the About story.
 - **Privacy boundary:** No published email address or `mailto:` links, no origin or
   childhood countries, no years in the US, and no school names. See `.claude/me.md`.
 

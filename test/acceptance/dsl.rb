@@ -538,6 +538,35 @@ module Acceptance
       refute_includes favicon_svg, "#9A4316", "Expected favicon.svg not to use the old orange colour"
     end
 
+    def see_infrastructure_tagline_and_job_title_only_in_about(tagline:, about_sentence:)
+      assert_equal tagline, Drivers::SiteDriver.home_hero_label(@doc),
+        "Expected Home hero label to be #{tagline.inspect}"
+      assert_equal tagline, Drivers::SiteDriver.footer_tagline(@doc),
+        "Expected footer tagline to be #{tagline.inspect}"
+
+      job_title_pattern = /network and systems administrat(?:ion|or)/i
+      hits = []
+
+      Drivers::SiteDriver.built_html_pages(@site_dir).each do |page|
+        page[:text].scan(job_title_pattern) { hits << [page[:path], :text] }
+        page[:attributes].scan(job_title_pattern) { hits << [page[:path], :attribute] }
+      end
+
+      %w[feed.xml assets/images/og-image.svg].each do |rel_path|
+        raw = Drivers::SiteDriver.read_raw_file(@site_dir, rel_path)
+        raw.scan(job_title_pattern) { hits << [rel_path, :raw] }
+      end
+
+      assert_equal [["about/index.html", :text]], hits,
+        "Expected 'network and systems administration/administrator' to appear only once in About body text, got #{hits.inspect}"
+
+      about_doc = Drivers::SiteDriver.read_page(@site_dir, :about)
+      assert_includes Drivers::SiteDriver.main_text(about_doc), about_sentence,
+        "Expected About story to keep #{about_sentence.inspect}"
+      assert_equal tagline, Drivers::SiteDriver.footer_tagline(about_doc),
+        "Expected About footer tagline to be #{tagline.inspect}"
+    end
+
     def see_posts_neutralized(expected_day_facts)
       provider_pattern = /launch ?school|launchschool|launch-school|lsbot/i
 

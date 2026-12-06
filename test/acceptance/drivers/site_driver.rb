@@ -109,6 +109,14 @@ module Acceptance
           doc.at_css("main .hero .lede")&.text&.gsub(/\s+/, " ")&.strip
         end
 
+        def home_hero_label(doc)
+          doc.at_css("main .hero .eyebrow")&.text&.gsub(/\s+/, " ")&.strip
+        end
+
+        def footer_tagline(doc)
+          doc.at_css("footer.site-footer .footer-about p")&.text&.gsub(/\s+/, " ")&.strip
+        end
+
         def home_now_panel(doc)
           panel = doc.at_css("main .panel .now")
           return nil unless panel

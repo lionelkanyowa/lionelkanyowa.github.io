@@ -40,6 +40,9 @@ and his own future self as an honest record of the work.
 - **Copy framing:** State current work and the goal (for example, *"I'm studying Linux
   fundamentals with KodeKloud. The goal is to sit the LFCS."*). Never write disclaimers or
   defensive wording explaining what he does not yet hold.
+- **Tagline rule:** Public taglines, hero labels, footers, share images, and meta
+  descriptions say "Infrastructure engineering"; his current job title appears only in the
+  About story.
 - Let the work speak. Prefer concrete detail over adjectives.
 - Calm and mature, not performative. He plans in years, not sprints — the copy does too.
 

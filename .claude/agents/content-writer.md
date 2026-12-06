@@ -31,6 +31,9 @@ Hard boundaries:
 - **Never name the former course provider or its chatbot.**
 - **Do not add lab gear or hardware terms** until Lionel explicitly introduces them.
 - **Do not name a KodeKloud track or course** — use "KodeKloud" only.
+- **Tagline rule:** Public taglines, hero labels, footers, share images, and meta
+  descriptions say "Infrastructure engineering"; his current job title appears only in the
+  About story.
 - Respect the privacy boundary: never publish an email address, origin or childhood
   countries, years in the US, school names, family names, employer internals, salary,
   health, devotional material, or internal roadmap decisions.

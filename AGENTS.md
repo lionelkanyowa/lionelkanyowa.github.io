@@ -20,7 +20,9 @@ These instructions apply to every coding agent, regardless of vendor or tool:
   details, project outcomes, metrics, or quotes.
 - **Content boundaries:** Never name the former course provider or its chatbot. Do not add
   lab gear or hardware terms until Lionel introduces them. Do not publish an email address,
-  origin/childhood countries, or school names.
+  origin/childhood countries, or school names. Public taglines, hero labels, footers,
+  share images, and meta descriptions say "Infrastructure engineering"; his current job
+  title appears only in the About story.
 - **Data-driven updates:** Treat `_data/*.yml` and Markdown as the normal content interface.
   Update the current phase by editing `_data/phases.yml` only; add journal entries, videos,
   and essays as documented in [`docs/RUNBOOK.md`](docs/RUNBOOK.md).
