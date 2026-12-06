@@ -224,6 +224,32 @@ module Acceptance
           Nokogiri::HTML5.parse(File.read(full_path))
         end
 
+        def post_details(doc)
+          article = doc.at_css("main article")
+          return nil unless article
+
+          crumb = article.at_css(".post-head .crumb")
+          share = article.at_css(".post-foot .share")
+          prev_link = article.at_css(".pager a[rel='prev']")
+          next_link = article.at_css(".pager a[rel='next']")
+          lead_img = article.at_css(".post-lead img")
+
+          {
+            title: article.at_css(".post-head h1")&.text&.gsub(/\s+/, " ")&.strip,
+            date: article.at_css(".post-meta time")&.text&.gsub(/\s+/, " ")&.strip,
+            crumb_text: crumb&.text&.gsub(/\s+/, " ")&.strip,
+            crumb_href: crumb&.[]("href"),
+            lead_image_src: lead_img&.[]("src"),
+            body: article.at_css(".prose")&.text&.gsub(/\s+/, " ")&.strip.to_s,
+            share_text: share&.text&.gsub(/\s+/, " ")&.strip,
+            share_href: share&.[]("href"),
+            share_has_svg: !share&.at_css("svg").nil?,
+            prev_href: prev_link&.[]("href"),
+            next_href: next_link&.[]("href"),
+            pager_text: article.at_css(".pager")&.text&.gsub(/\s+/, " ")&.strip.to_s
+          }
+        end
+
         def path_groups(doc)
           doc.css("main .journey-group").map do |group|
             {

@@ -206,6 +206,43 @@ module Acceptance
       end
     end
 
+    def visit_path(url_path)
+      @current_page = url_path
+      @doc = Drivers::SiteDriver.read_path(@site_dir, url_path)
+    end
+
+    def see_post(title:, date:, body_includes:, prev_href:, next_href:, lead_image: nil)
+      post = Drivers::SiteDriver.post_details(@doc)
+      refute_nil post, "Expected a journal post article on #{@current_page}"
+      assert_equal title, post[:title], "Expected post title #{title.inspect}, got #{post[:title].inspect}"
+      assert_equal date, post[:date], "Expected post date #{date.inspect}, got #{post[:date].inspect}"
+      assert_includes post[:body], body_includes, "Expected post body to include #{body_includes.inspect}"
+      assert_includes post[:crumb_text].to_s, "Journal", "Expected back link to say 'Journal', got #{post[:crumb_text].inspect}"
+      assert_equal "/studylog/", post[:crumb_href], "Expected back link to point to /studylog/"
+      assert_equal "Share on LinkedIn", post[:share_text], "Expected plain 'Share on LinkedIn' link, got #{post[:share_text].inspect}"
+      assert_includes post[:share_href].to_s, "linkedin.com/sharing/share-offsite/", "Expected LinkedIn share URL"
+      refute post[:share_has_svg], "Expected 'Share on LinkedIn' to be a plain text link without an icon"
+
+      if lead_image
+        assert_equal lead_image, post[:lead_image_src], "Expected lead image #{lead_image.inspect}"
+      else
+        assert_nil post[:lead_image_src], "Expected no lead image on #{@current_page}"
+      end
+
+      if prev_href
+        assert_equal prev_href, post[:prev_href], "Expected previous entry link #{prev_href.inspect}"
+      else
+        assert_nil post[:prev_href], "Expected no previous entry link on first post"
+        assert_includes post[:pager_text], "This is the first entry."
+      end
+
+      if next_href
+        assert_equal next_href, post[:next_href], "Expected next entry link #{next_href.inspect}"
+      else
+        assert_nil post[:next_href], "Expected no next entry link on latest post"
+      end
+    end
+
     def see_no_weekly_cadence_promise
       text = Drivers::SiteDriver.main_text(@doc)
       refute_match(/\bweekly\b/i, text, "Expected journal index not to promise weekly posts")

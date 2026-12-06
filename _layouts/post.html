@@ -2,54 +2,42 @@
 layout: default
 ---
 
-<div class="post-wrapper">
+<article>
+  <header class="post-head">
     <div class="wrap">
-        <article class="post-content prose-page">
-            <a class="back-link" href="{{ '/studylog/' | relative_url }}">&larr; Study log</a>
-
-            <header class="post-header">
-                <h1 class="post-title">{{ page.title | escape }}</h1>
-                <div class="post-meta">
-                    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time>
-                    {% if page.tags and page.tags.size > 0 %}
-                    <span>{{ page.tags | join: " · " }}</span>
-                    {% endif %}
-                </div>
-            </header>
-
-            {% comment %} Optional lead image. Set `image:` in the post front matter to show it
-            here AND use it as the LinkedIn/social card. The default site og-image (inherited via
-            _config defaults) is excluded so it never renders as a lead image. {% endcomment %}
-            {% if page.image and page.image != '/assets/images/og-image.png' %}
-            <figure class="post-figure">
-                <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title | escape }}"
-                    {% if page.image_width and page.image_height %}width="{{ page.image_width }}" height="{{ page.image_height }}"{% endif %}
-                    loading="lazy">
-                {% if page.image_caption %}<figcaption>{{ page.image_caption }}</figcaption>{% endif %}
-            </figure>
-            {% endif %}
-
-            <div class="post-body">
-                {{ content }}
-            </div>
-
-            <footer class="post-footer">
-                <div class="post-share">
-                    <a class="share-linkedin"
-                        href="https://www.linkedin.com/sharing/share-offsite/?url={{ page.url | absolute_url | url_encode }}"
-                        target="_blank" rel="noopener"
-                        aria-label="Share this entry on LinkedIn">
-                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-                            <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/>
-                        </svg>
-                        <span>Share on LinkedIn</span>
-                    </a>
-                </div>
-                <div class="post-navigation">
-                    <span>{% if page.previous %}<a href="{{ page.previous.url | relative_url }}" rel="prev">&larr; {{ page.previous.title }}</a>{% endif %}</span>
-                    <span>{% if page.next %}<a href="{{ page.next.url | relative_url }}" rel="next">{{ page.next.title }} &rarr;</a>{% endif %}</span>
-                </div>
-            </footer>
-        </article>
+      <div class="post">
+        <a class="crumb" href="{{ '/studylog/' | relative_url }}"><span aria-hidden="true">←</span> Journal</a>
+        <h1>{{ page.title | escape }}</h1>
+        <p class="post-meta"><time class="label" datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d %b %Y" }}</time></p>
+      </div>
     </div>
-</div>
+  </header>
+  <div class="wrap">
+    <div class="post">
+      {% if page.image and page.image != '/assets/images/og-image.png' %}
+      <figure class="post-lead">
+        <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title | escape }}"{% if page.image_width and page.image_height %} width="{{ page.image_width }}" height="{{ page.image_height }}"{% endif %} loading="lazy">
+        {% if page.image_caption %}<figcaption>{{ page.image_caption }}</figcaption>{% endif %}
+      </figure>
+      {% endif %}
+      <div class="prose">
+        {{ content }}
+      </div>
+      <footer class="post-foot">
+        <a class="share" href="https://www.linkedin.com/sharing/share-offsite/?url={{ page.url | absolute_url | url_encode }}">Share on LinkedIn</a>
+        <nav class="pager" aria-label="More entries">
+          {% if page.previous %}
+          <a class="pager__prev" href="{{ page.previous.url | relative_url }}" rel="prev"><span class="label">← Previous entry</span><span class="pager__title">{{ page.previous.title | escape }}</span></a>
+          {% else %}
+          <span class="pager__none">This is the first entry.</span>
+          {% endif %}
+          {% if page.next %}
+          <a class="pager__next" href="{{ page.next.url | relative_url }}" rel="next"><span class="label">Next entry →</span><span class="pager__title">{{ page.next.title | escape }}</span></a>
+          {% else %}
+          <span class="pager__none pager__next">This is the latest entry.</span>
+          {% endif %}
+        </nav>
+      </footer>
+    </div>
+  </div>
+</article>
