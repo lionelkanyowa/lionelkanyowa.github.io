@@ -2,6 +2,7 @@
 layout: page
 title: Resources
 permalink: /resources/
+sitemap: false
 description: What I'm learning with — the courses, books, and references behind the software-engineering journey.
 ---
 

@@ -231,6 +231,23 @@ module Acceptance
           File.read(full_path)
         end
 
+        def feed_entries(site_dir)
+          xml = Nokogiri::XML(read_raw_file(site_dir, "feed.xml"))
+          xml.remove_namespaces!
+          xml.xpath("//entry").map do |entry|
+            {
+              title: entry.at_xpath("title")&.text&.strip,
+              href: entry.at_xpath("link[@rel='alternate']")&.[]("href")
+            }
+          end
+        end
+
+        def sitemap_urls(site_dir)
+          xml = Nokogiri::XML(read_raw_file(site_dir, "sitemap.xml"))
+          xml.remove_namespaces!
+          xml.xpath("//url/loc").map { |loc| loc.text.strip }
+        end
+
         def post_details(doc)
           article = doc.at_css("main article")
           return nil unless article

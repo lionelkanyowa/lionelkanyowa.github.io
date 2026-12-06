@@ -271,6 +271,30 @@ module Acceptance
       end
     end
 
+    def see_feed_entries(expected_by_href)
+      entries = Drivers::SiteDriver.feed_entries(@site_dir)
+      assert_equal expected_by_href.size, entries.size,
+        "Expected #{expected_by_href.size} entries in feed.xml, got #{entries.size}"
+
+      by_href = entries.each_with_object({}) { |e, h| h[e[:href]] = e[:title] }
+      expected_by_href.each do |href, expected_title|
+        actual_title = by_href[href]
+        refute_nil actual_title, "Expected feed.xml to list #{href}"
+        assert_equal expected_title, actual_title.tr("\u2019", "'"),
+          "Expected feed entry #{href} title #{expected_title.inspect}, got #{actual_title.inspect}"
+      end
+    end
+
+    def see_sitemap(includes:, excludes:)
+      urls = Drivers::SiteDriver.sitemap_urls(@site_dir)
+      includes.each do |url|
+        assert_includes urls, url, "Expected sitemap.xml to include #{url}"
+      end
+      excludes.each do |url|
+        refute_includes urls, url, "Expected sitemap.xml to exclude #{url}"
+      end
+    end
+
     def see_path_groups(expected_groups)
       groups = Drivers::SiteDriver.path_groups(@doc)
       assert_equal expected_groups.size, groups.size,
