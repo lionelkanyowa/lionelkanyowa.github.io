@@ -447,6 +447,29 @@ module Acceptance
         "Expected #{forbidden_phrase.inspect} not to appear anywhere on About (including metadata)")
     end
 
+    def see_no_identifying_details_on_any_page(phrases)
+      pages = Drivers::SiteDriver.built_html_pages(@site_dir)
+      refute_empty pages, "Expected built HTML pages in #{@site_dir}"
+
+      pages.each do |page|
+        phrases.each do |phrase|
+          pattern = /#{Regexp.escape(phrase)}/i
+          refute_match pattern, page[:text],
+            "Expected #{page[:path]} visible text not to include identifying detail #{phrase.inspect}"
+          refute_match pattern, page[:attributes],
+            "Expected #{page[:path]} labels or metadata not to include identifying detail #{phrase.inspect}"
+        end
+      end
+    end
+
+    def see_about_education_summary(expected_phrases)
+      body = Drivers::SiteDriver.main_text(@doc)
+      expected_phrases.each do |phrase|
+        assert_match(/#{Regexp.escape(phrase)}/i, body,
+          "Expected About to retain #{phrase.inspect}")
+      end
+    end
+
     def see_posts_neutralized(expected_day_facts)
       provider_pattern = /launch ?school|launchschool|launch-school|lsbot/i
 

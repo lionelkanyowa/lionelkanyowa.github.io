@@ -23,7 +23,7 @@ class AboutAndResourcesTest < AcceptanceTest
       facts: [
         "network and systems administrator at a nonprofit in Michigan",
         "B.S. in Informatics",
-        "Andrews University"
+        "a university in Southwest Michigan"
       ],
       credit: "Photo by Anthony Isensee.",
       using_includes: "KodeKloud",
