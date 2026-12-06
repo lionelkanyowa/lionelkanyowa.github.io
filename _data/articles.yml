@@ -1,10 +1,10 @@
-# Medium articles, newest first. These render on /writing/ and on the home page.
-# Add one entry per article:
+# Medium essays, newest first. These render on /writing/.
+# When non-empty, Writing also appears in the Home doorways and the footer Pages list.
+# Add one entry per essay:
 #
-# - title: Why I left the Python track for Ruby
-#   url: https://medium.com/@lionelkanyowa/some-slug
-#   date: 2026-08-01
+# - title: Notes on building a Linux baseline
+#   url: https://medium.com/@lionelkanyowa/notes-on-building-a-linux-baseline
+#   date: 2027-01-15
 #
-# Leave the list empty ([]) until the first article is published — the pages
-# show a graceful "coming soon" state when there are none.
+# Leave the list empty ([]) until the first essay is published.
 []

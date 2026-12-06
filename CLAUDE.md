@@ -1,6 +1,6 @@
-# CLAUDE.md — website revamp
+# CLAUDE.md — lionelkanyowa.com
 
-Project instructions for Claude Code working on `lionelkanyowa.com`. Read this first.
+Project instructions for coding agents working on `lionelkanyowa.com`. Read this first.
 For who the site is for, the voice, and the public/private boundary, read
 [`.claude/me.md`](.claude/me.md).
 
@@ -19,123 +19,126 @@ Lionel — not an order-taker. That means:
   reversible changes: just make them and report.
 - Protect the codebase from churn. Don't introduce a new tool or framework when the
   problem is execution. Keep the stack boring and the diffs legible.
-- Log meaningful progress (see Workflow). Leave the project easy for the next session —
-  often future Lionel — to pick up.
+- Log meaningful progress in [`docs/PROGRESS.md`](docs/PROGRESS.md). Leave the project
+  easy for the next session — often future Lionel — to pick up.
 
 ## What this project is
 
-A complete revamp of Lionel's personal site: away from the old DevOps-engineer framing,
-toward documenting his software-engineering journey through Launch School while serving
-equally as a credible portfolio for future software-engineering opportunities. Minimalist,
-warm, monochrome with a single accent.
+Lionel's personal site: a calm, dark-only portfolio and public journal documenting a
+six-phase path from network and systems administration toward infrastructure engineering.
+The site shows where he is now (`_data/phases.yml`) and gathers the proof trail (journal
+entries, videos, and project write-ups as they land).
 
 ## Stack and constraints
 
-- **Static site: Jekyll 4**, built and deployed via **GitHub Actions**
-  (`.github/workflows/jekyll.yml`) to **GitHub Pages**. Local and production build from the
-  same `Gemfile`/`Gemfile.lock`, so they match exactly. Keep it — don't migrate frameworks.
-- **Plugins:** any Jekyll-4-compatible plugin is allowed now that we control the build
-  (no more GitHub Pages allowlist). Currently: `jekyll-feed`, `jekyll-sitemap`,
-  `jekyll-seo-tag`. Keep the set minimal and pinned in the `Gemfile`.
-- **Frontend is vanilla HTML/CSS/JS.** No build step, no React, no Tailwind. Progressive
-  enhancement — the site must work with JS off.
-- Content lives in Markdown pages and `_data/*.yml`. Reusable markup goes in `_includes`
-  and `_layouts`. **No inline `style="..."`** — all styling in `assets/css/main.css` via
-  the design tokens below. (The old site violated this heavily; the revamp fixes it.)
-- Performance and privacy: lazy/facade embeds for YouTube (load the iframe only on click),
-  no third-party trackers.
-- Accessibility: semantic HTML, visible `:focus-visible`, honor `prefers-reduced-motion`,
-  and maintain legible contrast throughout the dark theme.
+- **Static site: Jekyll 4.4** (`~> 4.4`, Ruby `3.4.10` per `.ruby-version`), built and
+  deployed via **GitHub Actions** (`.github/workflows/jekyll.yml`) to **GitHub Pages**.
+  Keep `.github/workflows/` and `CNAME` untouched.
+- **Plugins:** `jekyll-feed`, `jekyll-sitemap`, `jekyll-seo-tag`. Keep the set minimal
+  and pinned in `Gemfile` / `Gemfile.lock`.
+- **Frontend is vanilla HTML, one plain CSS file (`assets/css/main.css`), and one small
+  vanilla JS file (`assets/js/site.js`).** No Sass, no build step, no framework, no inline
+  `style="..."`, no trackers. Progressive enhancement — every page must work with JS off.
+- **Self-hosted assets:** IBM Plex Sans and IBM Plex Mono (Latin WOFF2) live in
+  `assets/fonts/` with `assets/fonts/OFL.txt`. No Google Fonts or third-party asset hosts
+  at runtime (apart from `i.ytimg.com` video thumbnails on `/videos/`).
+- **Privacy and performance:** Click-to-load `youtube-nocookie.com` video facade, no
+  third-party analytics, no published email address or `mailto:` links, and no EXIF/GPS
+  metadata in images.
+- **Accessibility:** Semantic HTML, WCAG AA contrast, visible `:focus-visible`, skip link,
+  one `<h1>` per page, and `prefers-reduced-motion` support (switches off the Now pulse).
 
 ## Design system
 
-Monochrome ground with one accent. **The design is not themed after any programming
-language** — no gem/mascot/syntax motifs. See `.claude/me.md`.
+Dark-only night-blue palette with one accent (`--now`) and restrained completion green
+(`--done`). **Calm above all:** no theme switch, no decorative gradients, no stock
+illustrations, and no animation beyond the Now light's soft pulse.
 
-The canonical brand identity is **Interlock v1.1**. Always identify it as v1.1 in
-documentation, handoffs, and asset discussions; never use an earlier version number. Its
-three optical cuts are: the solid favicon cut at 16px, the widened-gap icon cut from
-20–32px, and the standard interlocking cut above 32px.
+Tokens in `assets/css/main.css` (style through these custom properties; do not hardcode):
 
-Tokens (define as CSS custom properties; style everything through them, never hardcode):
+| Token          | Value     | Role                                    |
+| -------------- | --------- | --------------------------------------- |
+| `--ground`     | `#0B1016` | Page background                         |
+| `--surface`    | `#141A22` | Cards, panels, Now strip, post header   |
+| `--surface-2`  | `#1A222C` | Hover fills and role chips              |
+| `--line`       | `#2A3340` | Hairline borders                        |
+| `--rule`       | `#6A7A8C` | Meaningful lines (route spine, quotes)  |
+| `--ink`        | `#E8EDF2` | Primary headings and body text          |
+| `--muted`      | `#8B98A8` | Secondary text, dates, mono labels      |
+| `--now`        | `#3ED0C8` | Primary accent and current phase light  |
+| `--now-hover`  | `#7ADCD6` | Primary button hover                    |
+| `--accent-ink` | `#0B1016` | Text on `--now` fills                   |
+| `--done`       | `#5EBA8A` | Latest completed phase only             |
 
-| Token           | Dark      |
-| --------------- | --------- |
-| `--ground`      | `#14110F` |
-| `--surface`     | `#1C1815` |
-| `--surface-2`   | `#221D19` |
-| `--ink`         | `#F3EFE9` |
-| `--ink-soft`    | `#D8D2CA` |
-| `--muted`       | `#A29A90` |
-| `--hairline`    | `#2C2621` |
-| `--accent`      | `#9A4316` |
-| `--accent-text` | `#D9824B` |
-| `--accent-ink`  | `#FFFFFF` |
+- **Typography:** Self-hosted IBM Plex Sans for headings and body text (`17px` body,
+  `18px` journal posts); IBM Plex Mono for dates, phase numbers, status labels, goal tags,
+  role chips, and captions.
+- **Brand mark:** Geometric `LK` monogram (`_includes/brand-mark.html`) — `L` in `--ink`,
+  `K` in `--now`, hairline `--line` rounded square in header/footer and Apple touch icon;
+  solid `#0B1016` ground without the hairline border at 16px and 32px favicons.
+- **Phase lights:** Every light sits next to a word (`Now`, `Next`, `Later`, `Done`).
+  Colour is never the only signal. When multiple phases are `done`, only the most recent
+  completed phase uses green (`--done`); earlier ones use `--rule` with an `--ink` tick.
 
-- Neutrals are warm (slight red bias) so they read as chosen, not default grey.
-- The accent is a deep burnt orange used **sparingly** — links on hover, the current-stage
-  marker, one primary button, and small labels. It is warm and personal without being tied
-  to a programming language.
-- **Two functional track colors** (`--track-ruby` red, `--track-js` yellow) exist for one
-  purpose only: labeling the Ruby (backend) vs JavaScript (frontend) split in the Journey's
-  Core Curriculum. They are small markers (a tag + a left border), never used elsewhere and
-  never as a general accent. Burnt orange remains the site's only real accent.
-- The site is intentionally dark-only. Do not add a theme toggle or system/light override
-  unless Lionel explicitly changes that product decision.
+## Copy and privacy rules
 
-Typography is intentionally ordinary and human:
-
-- Use the native humanist sans stack for display, body, interface text, labels, and
-  metadata. Hierarchy comes from size, weight, spacing, and content—not a decorative
-  type pairing.
-- Reserve monospace for code, filenames, and literal course codes. Do not use it as the
-  site's visual identity.
-- Avoid the fashionable serif-heading + monospace-label portfolio treatment. It made the
-  site feel generated rather than personal.
-- Do not load webfonts unless there is a specific, reviewed reason. Set a restrained type
-  scale and keep `text-wrap: balance` on headings.
+- **Plain tone, no marketing language.** Direct, first person, calm, specific.
+- **Copy framing:** State current work and the goal (e.g., *"I'm studying Linux
+  fundamentals with KodeKloud. The goal is to sit the LFCS."*). Never write disclaimers or
+  defensive wording (`not certificates I hold`, `in-progress goals`, `not yet earned`,
+  `not a promise`, `later decision`). The `Goal` label already says it is a goal.
+- **Never invent facts, outcomes, dates, or quotes.** Do not name a KodeKloud track or
+  course — use "KodeKloud" only.
+- **Never name the former course provider or its chatbot.**
+- **No lab gear or hardware terms** until Lionel explicitly introduces them.
+- **Privacy boundary:** No published email address or `mailto:` links, no origin or
+  childhood countries, no years in the US, and no school names. See `.claude/me.md`.
 
 ## Information architecture
 
-- **Home** — thesis hero, where he's building toward, latest study-log / writing / videos.
-- **About** — the systems-to-software story; who he is and how he works.
-- **Journey** — replaces the old DevOps roadmap. Launch School path as mastery-based
-  stages (current stage marked). Not a certificate checklist.
-- **Projects** — selected home-lab, infrastructure, and software-engineering work that
-  demonstrates engineering judgment. Include the problem, constraints, decisions,
-  tradeoffs, and lessons; do not turn the page into an inventory of tools or services.
-- **Study Log** — built-in Jekyll blog (`_posts`). Short, frequent reflections written
-  on a realistic weekly cadence. Owned on-site and shareable on LinkedIn.
-- **Writing** — longer essays published on **Medium**, surfaced here as a linked list from
-  `_data/articles.yml`.
-- **Videos** — YouTube, curated in `_data/videos.yml`, rendered as click-to-load facades.
-- **Resources** — kept; refocused on software-engineering / CS fundamentals.
+- **Now strip** (`_includes/now-strip.html`) — shown directly under the header on every
+  page (including `404.html`), reading the current phase and expected finish from
+  `_data/phases.yml`.
+- **Home** (`index.html`) — intro, Now panel and compact six-phase route, target roles
+  (`_includes/role-chips.html`), "How I work" principles, and page doorways.
+- **About** (`about.html`) — "A little about me", portrait directly after the heading in
+  source order, five personal/career paragraphs with shared role chips, optional
+  `_data/about.yml` photo strip (renders nothing when empty), and "What I'm using now".
+- **Journey** (`journey.html`, `/journey/`) — "The path": six phases in Core (01–03) and
+  Specialties (04–06) from `_data/phases.yml`, derived Next/Later states, expected finish
+  dates only (no start dates or date ranges), Goal labels, and "After the six".
+- **Projects** (`projects.md`, `/projects/`) — honest empty state until Phase 1 write-ups
+  are published.
+- **Journal** (`studylog.md`, `/studylog/`) — month-grouped, newest-first list of
+  `_posts/*.md` entries with real opening-line excerpts. Each post (`_layouts/post.html`)
+  includes back link, title, date, optional lead image, plain LinkedIn share link, and
+  previous/next pager.
+- **Videos** (`videos.md`, `/videos/`) — YouTube cards from `_data/videos.yml` using the
+  click-to-load facade (`_includes/video.html` + `assets/js/site.js`).
+- **Writing** (`writing.md`, `/writing/`) — Medium essays from `_data/articles.yml`.
+  Never in the header nav; appears in Home doorways and the footer only when non-empty.
+- **Resources redirect** (`resources/index.html`) — static meta-refresh redirect from
+  `/resources/` to `/about/` (`sitemap: false`, `noindex`, no shell).
+- **Not found** (`404.html`) — minimal page built from existing components.
 
-Keep top-level nav lean (~6 items). Resources can fold under Journey if nav feels heavy.
+## Workflow and testing
 
-## Workflow
+- **Data updates:** Update phase status in `_data/phases.yml` only (never hardcode phase
+  names or numbers in pages). Add posts, videos, and essays per [`docs/RUNBOOK.md`](docs/RUNBOOK.md).
+- **Verification commands:**
+  - `rake test` — builds production `_site/` (and fixture variants under `tmp/`) and runs
+    the Minitest + Nokogiri acceptance suite under `test/acceptance/`.
+  - `JEKYLL_ENV=production bundle exec jekyll build` — production build check.
+  - `bundle exec jekyll serve --livereload` — local preview.
+- **Git rules:** Work on a feature branch; never commit straight to `main` and never push
+  to `main` unless Lionel asks. Stage explicit paths only (`git add path/...`). Never
+  commit `_design/` or `.codex/`.
+- **Progress log:** Log meaningful milestones in [`docs/PROGRESS.md`](docs/PROGRESS.md).
 
-- Work on a short-lived feature branch; never commit straight to `main`. Commit/push only
-  when Lionel asks.
-- Commit style: `feat:` / `chore:` / `fix:` prefixes, present tense, one logical change per
-  commit.
-- **Log progress** to [`docs/PROGRESS.md`](docs/PROGRESS.md) at the end of a meaningful
-  work session or milestone — what changed, what's next, open decisions. Use the
-  `progress-logger` agent for this.
-- Local preview: `bundle exec jekyll serve` (Jekyll 4). This is the same Jekyll and the
-  same `Gemfile.lock` that GitHub Actions uses to deploy, so what you see locally is what
-  ships. `bundle exec jekyll build` for a one-off build into `_site/`.
-- Deploy: pushing to `main` triggers `.github/workflows/jekyll.yml`, which builds with
-  `JEKYLL_ENV=production` and publishes to GitHub Pages. Repo setting required once:
-  Settings → Pages → Build and deployment → Source → **GitHub Actions**.
+## Subagents
 
-## Your team (subagents)
-
-Delegate when it helps; otherwise do it inline.
-
-- **`progress-logger`** — appends structured entries to `docs/PROGRESS.md`. Use to save
-  and hand off progress.
-- **`content-writer`** — drafts and edits site copy in Lionel's voice, respecting the
-  public/private boundary in `.claude/me.md`.
-- **`frontend-designer`** — implements and reviews UI against this design system (tokens,
-  type roles, both themes, accessibility, no inline styles).
+- **`progress-logger`** — appends structured dated entries to `docs/PROGRESS.md`.
+- **`content-writer`** — drafts and edits public copy in Lionel's voice following
+  `.claude/me.md` and the copy framing rules above.
+- **`frontend-designer`** — implements and reviews UI against the night-blue design system
+  in `assets/css/main.css` (dark-only, WCAG AA, no inline styles, progressive enhancement).
