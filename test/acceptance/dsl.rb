@@ -30,13 +30,28 @@ module Acceptance
         "Expected Now strip on #{@current_page} to include #{expected_date.inspect}, got #{strip[:text].inspect}"
     end
 
-    def see_identity(name:, role:)
+    def see_identity(name:, role: nil)
       brand = Drivers::SiteDriver.header_brand(@doc)
       assert_equal name, brand, "Expected brand to show #{name.inspect}, got #{brand.inspect}"
+      return unless role
 
       body = Drivers::SiteDriver.main_text(@doc)
       assert_includes body.downcase, role.downcase,
         "Expected #{@current_page} to state #{role.inspect}"
+    end
+
+    def see_intro(expected_intro)
+      actual = Drivers::SiteDriver.home_intro(@doc)
+      assert_equal expected_intro, actual,
+        "Expected intro #{expected_intro.inspect} on #{@current_page}, got #{actual.inspect}"
+    end
+
+    def see_none_of_these_words(words)
+      text = Drivers::SiteDriver.body_text(@doc)
+      words.each do |word|
+        refute_match(/\b#{Regexp.escape(word)}\b/i, text,
+          "Expected #{@current_page} not to mention #{word.inspect}")
+      end
     end
 
     def see_headline(expected_headline)

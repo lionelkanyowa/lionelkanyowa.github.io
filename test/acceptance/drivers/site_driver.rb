@@ -104,6 +104,10 @@ module Acceptance
           doc.at_css("main h1")&.text&.gsub(/\s+/, " ")&.strip
         end
 
+        def home_intro(doc)
+          doc.at_css("main .hero .lede")&.text&.gsub(/\s+/, " ")&.strip
+        end
+
         def home_now_panel(doc)
           panel = doc.at_css("main .panel .now")
           return nil unless panel
