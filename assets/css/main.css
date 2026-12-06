@@ -583,7 +583,6 @@ main { display: block; }
 }
 .site-footer li a:hover { color: var(--now); }
 .site-footer .brand { min-height: 44px; }
-.footer-email { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--fs-small); }
 .footer-about p { color: var(--muted); font-size: var(--fs-small); margin: var(--s2) 0 0; }
 .footer-social .social-icons { display: flex; flex-wrap: wrap; gap: 4px; margin-left: -12px; }
 .footer-social .social-icons a {

@@ -152,16 +152,6 @@ module Acceptance
       end
     end
 
-    def see_single_footer_email(email)
-      mailtos = Drivers::SiteDriver.footer_mailto_links(@doc)
-      assert_equal ["mailto:#{email}"], mailtos,
-        "Expected email #{email.inspect} to appear once in footer, got #{mailtos.inspect}"
-
-      social_hrefs = Drivers::SiteDriver.footer_social(@doc)[:links].map { |l| l[:href] }
-      refute social_hrefs.any? { |h| h.to_s.start_with?("mailto:") },
-        "Expected email not to appear inside the footer social icon row"
-    end
-
     def see_phase_summary_without_goals(phase_id, expected_summary)
       phase = Drivers::SiteDriver.path_phases(@doc).find { |p| p[:id] == phase_id }
       refute_nil phase, "Expected phase #{phase_id} on the path"
@@ -467,6 +457,19 @@ module Acceptance
       expected_phrases.each do |phrase|
         assert_match(/#{Regexp.escape(phrase)}/i, body,
           "Expected About to retain #{phrase.inspect}")
+      end
+    end
+
+    def see_no_email_anywhere_in_built_site
+      files = Drivers::SiteDriver.built_pages_feed_and_sitemap(@site_dir)
+      refute_empty files, "Expected built pages, feed, and sitemap in #{@site_dir}"
+
+      email_pattern = /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i
+      files.each do |file|
+        refute_match(/mailto:/i, file[:raw],
+          "Expected #{file[:path]} not to contain any mailto: link")
+        refute_match email_pattern, file[:raw],
+          "Expected #{file[:path]} not to publish any email address"
       end
     end
 

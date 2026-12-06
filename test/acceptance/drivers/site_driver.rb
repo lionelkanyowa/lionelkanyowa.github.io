@@ -197,10 +197,6 @@ module Acceptance
           }
         end
 
-        def footer_mailto_links(doc)
-          doc.css("footer.site-footer a[href^='mailto:']").map { |a| a["href"] }
-        end
-
         def header_nav_labels(doc)
           doc.css("header.site-header nav a").map { |a| a.text.gsub(/\s+/, " ").strip }
         end
@@ -344,6 +340,19 @@ module Acceptance
           raise "Built file not found: #{full_path}" unless File.exist?(full_path)
 
           File.read(full_path)
+        end
+
+        def built_pages_feed_and_sitemap(site_dir)
+          html_files = Dir.glob(File.join(site_dir, "**", "*.html")).sort
+          xml_files = %w[feed.xml sitemap.xml].map { |f| File.join(site_dir, f) }
+          (html_files + xml_files).map do |full_path|
+            raise "Built file not found: #{full_path}" unless File.exist?(full_path)
+
+            {
+              path: full_path.delete_prefix("#{site_dir}/"),
+              raw: File.read(full_path)
+            }
+          end
         end
 
         def built_html_pages(site_dir)
