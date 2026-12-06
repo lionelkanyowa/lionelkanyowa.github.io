@@ -1,0 +1,40 @@
+- id: 1
+  title: Linux, Docker and LFCS
+  status: current
+  track: core
+  expected: March 2027
+  summary: Linux from the ground up, then Docker after the exam.
+  now_note: Studying with KodeKloud. LFCS and KodeKloud are in-progress goals, not certificates I hold.
+  goals: [LFCS]
+- id: 2
+  title: Networking
+  status: upcoming
+  track: core
+  expected: July 2027
+  summary: Fundamentals, practiced on a lab network I design and build myself. Sitting a CCNA is a later decision, not a promise.
+  goals: []
+- id: 3
+  title: Scripting, automation and infrastructure as code
+  status: upcoming
+  track: core
+  expected: December 2027
+  summary: Python to scripting level, Git, GitHub Actions, Terraform, and Ansible.
+  goals: [Terraform Associate (004)]
+- id: 4
+  title: Azure
+  status: upcoming
+  track: specialty
+  summary: Azure administration, then one more exam chosen by what the target roles ask for.
+  goals: [AZ-104, AZ-305 or SC-500]
+- id: 5
+  title: Kubernetes
+  status: upcoming
+  track: specialty
+  summary: Kubernetes, with a cluster built from code.
+  goals: [CKA]
+- id: 6
+  title: Platform and SRE
+  status: upcoming
+  track: specialty
+  summary: This is also when I start applying, with the projects from every phase behind me.
+  goals: [CNPE]

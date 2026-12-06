@@ -48,6 +48,9 @@ exclude:
   - Gemfile.lock
   - vendor
   - .bundle
+  - test
+  - tmp
+  - Rakefile
 
 # Navigation
 navigation:
@@ -57,7 +60,7 @@ navigation:
     url: /journey/
   - title: Projects
     url: /projects/
-  - title: Study Log
+  - title: Journal
     url: /studylog/
   - title: Videos
     url: /videos/

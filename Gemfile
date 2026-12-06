@@ -18,6 +18,12 @@ end
 # `jekyll serve` needs WEBrick, which is no longer a default gem on Ruby 3+.
 gem "webrick", "~> 1.9"
 
+group :test do
+  gem "minitest"
+  gem "nokogiri"
+  gem "html-proofer"
+end
+
 # Windows and JRuby do not include zoneinfo files, so bundle tzinfo-data.
 platforms :mingw, :x64_mingw, :mswin, :jruby do
   gem "tzinfo", ">= 1", "< 3"

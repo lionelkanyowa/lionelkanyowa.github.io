@@ -4,6 +4,9 @@ _site/
 .jekyll-metadata
 .sass-cache/
 
+# Test build artifacts
+tmp/
+
 # Bundler
 /vendor/
 .bundle/
