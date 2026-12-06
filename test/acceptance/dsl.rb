@@ -487,6 +487,17 @@ module Acceptance
       end
     end
 
+    def see_no_lab_gear_anywhere_in_built_site(terms)
+      files = Drivers::SiteDriver.built_text_files(@site_dir)
+      refute_empty files, "Expected built text files in #{@site_dir}"
+
+      pattern = Regexp.union(terms.map { |t| /#{Regexp.escape(t)}/i })
+      files.each do |file|
+        refute_match pattern, file[:raw],
+          "Expected #{file[:path]} not to contain lab gear terms"
+      end
+    end
+
     def see_posts_neutralized(expected_day_facts)
       provider_pattern = /launch ?school|launchschool|launch-school|lsbot/i
 
