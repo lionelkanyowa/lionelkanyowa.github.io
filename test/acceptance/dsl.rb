@@ -72,5 +72,48 @@ module Acceptance
         refute_empty entry[:meta].to_s, "Expected #{label} doorway to include a mono summary label"
       end
     end
+
+    def see_path_groups(expected_groups)
+      groups = Drivers::SiteDriver.path_groups(@doc)
+      assert_equal expected_groups.size, groups.size,
+        "Expected #{expected_groups.size} path groups, got #{groups.size}"
+
+      expected_groups.each_with_index do |(label, ids), idx|
+        group = groups[idx]
+        assert_includes group[:heading].to_s, label,
+          "Expected group #{idx + 1} heading to include #{label.inspect}, got #{group[:heading].inspect}"
+        assert_equal ids, group[:phase_ids],
+          "Expected #{label} group to contain phases #{ids.inspect}, got #{group[:phase_ids].inspect}"
+      end
+    end
+
+    def see_path_phases_in_order(expected_ids)
+      phases = Drivers::SiteDriver.path_phases(@doc)
+      assert_equal expected_ids, phases.map { |p| p[:id] },
+        "Expected phases #{expected_ids.inspect} in order"
+    end
+
+    def see_phase_goals(expected_by_phase)
+      phases = Drivers::SiteDriver.path_phases(@doc).each_with_object({}) { |p, h| h[p[:id]] = p }
+      expected_by_phase.each do |id, expected_goals|
+        phase = phases[id]
+        refute_nil phase, "Expected phase #{id} on the path"
+        assert_equal expected_goals.size, phase[:goals].size,
+          "Expected phase #{id} to have #{expected_goals.size} goal(s), got #{phase[:goals].size}"
+        expected_goals.each_with_index do |goal_name, idx|
+          goal = phase[:goals][idx]
+          assert_equal "Goal", goal[:label],
+            "Expected phase #{id} goal #{goal_name.inspect} to carry the 'Goal' label"
+          assert_includes goal[:text], goal_name,
+            "Expected phase #{id} goal text #{goal[:text].inspect} to include #{goal_name.inspect}"
+        end
+      end
+    end
+
+    def see_no_earned_credential_claims
+      body = Drivers::SiteDriver.main_text(@doc)
+      refute_match(/\b(earned|passed|certified)\b/i, body,
+        "Expected path page not to claim any exam is earned, passed, or certified")
+    end
   end
 end

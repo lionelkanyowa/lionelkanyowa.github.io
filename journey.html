@@ -1,80 +1,63 @@
 ---
 layout: default
-title: Journey
+title: The path
 permalink: /journey/
-description: The Launch School path — mastery-based software engineering, from Ruby foundations through Core to Capstone.
+description: Six phases from Linux, networking, and automation through Azure, Kubernetes, and platform engineering.
 ---
 
-<section class="about-hero">
-  <div class="wrap">
-    <h1 class="about-title">My Launch School journey</h1>
-    <p class="about-stand">I chose Launch School because it matches how I've always learned best — taking things apart, understanding how they work, and rebuilding from first principles. Years in infrastructure taught me that shortcuts usually cost more later, and its mastery-based path rewards the same instinct: understand the ideas, don't just recognize the answers. This is the road from my first Ruby program, through Core, to Capstone.</p>
-  </div>
-</section>
+{% assign phases = site.data.phases %}
+{% assign track_keys = "core,specialty" | split: "," %}
 
-<section class="block">
-  <div class="wrap">
-    <p class="eyebrow roadmap-label">The roadmap</p>
-    {% assign prep_total = site.data.curriculum.prep | size %}
-    {% assign prep_done = site.data.curriculum.prep | where: "status", "done" | size %}
-    <div class="roadmap">
-    <div class="track">
-      <div class="stage{% if prep_done < prep_total %} now{% else %} done{% endif %}">
-        <span class="st-label">{% if prep_done < prep_total %}Now · In Progress{% else %}Complete{% endif %}</span>
-        <h2>Prep Work</h2>
-        <p>Getting oriented and setting the groundwork before the graded curriculum begins.</p>
-        <ul class="course-list prep">
-          {% for c in site.data.curriculum.prep %}
-          <li class="course {{ c.status }}">
-            <span class="c-mark" aria-hidden="true"></span>
-            <span class="code">{{ c.code }}</span><span class="c-title">{{ c.title }}{% if c.status == 'done' %}<span class="sr-only"> — done</span>{% endif %}{% if c.status == 'current' %} <span class="c-tag">in progress</span>{% endif %}</span>
-          </li>
-          {% endfor %}
-        </ul>
-      </div>
-      <div class="stage{% if prep_done == prep_total %} now{% endif %}">
-        <span class="st-label">{% if prep_done == prep_total %}Now · In Progress{% else %}Next{% endif %}</span>
-        <h2>Core Curriculum</h2>
-        <p>One track, in order — the backend built in Ruby first, then the frontend in JavaScript. You can't move on to the frontend until the backend is complete, and each course is gated by an assessment.</p>
-        <div class="core-split">
-          {% for branch in site.data.curriculum.core %}
-          {% assign total = branch.courses | size %}
-          {% assign done = branch.courses | where: "status", "done" | size %}
-          {% assign current = branch.courses | where: "status", "current" | size %}
-          <div class="core-branch {% if branch.id == 'backend' %}ruby{% else %}js{% endif %}">
-            <div class="branch-head">
-              <span class="branch-tag">{{ branch.step }} · {{ branch.label }}</span>
-              {% if done == total %}
-              <span class="branch-status complete">Complete</span>
-              {% elsif done > 0 or current > 0 %}
-              <span class="branch-status active">In progress · {{ done }}/{{ total }}</span>
-              {% else %}
-              <span class="branch-status">Not started</span>
-              {% endif %}
-            </div>
-            <ul class="course-list">
-              {% for c in branch.courses %}
-              <li class="course {{ c.status }}">
-                <span class="c-mark" aria-hidden="true"></span>
-                <span class="code">{{ c.code }}</span><span class="c-title">{{ c.title }}{% if c.status == 'done' %}<span class="sr-only"> — done</span>{% endif %}{% if c.status == 'current' %} <span class="c-tag">in progress</span>{% endif %}</span>
-              </li>
-              {% endfor %}
-            </ul>
-          </div>
-          {% endfor %}
+<div class="wrap">
+  <div class="page-head">
+    <h1>The path</h1>
+    <p class="intro">Six phases. A core first — Linux, networking, then scripting and infrastructure as code — and then specialties. I finish each phase before I start the next. Exam prep stays private. What I publish is the work I build and the write-ups that go with it.</p>
+  </div>
+
+  {% for track_key in track_keys %}
+  {% assign group_phases = phases | where: "track", track_key %}
+  {% if group_phases.size > 0 %}
+  {% assign first_in_group = group_phases | first %}
+  {% assign last_in_group = group_phases | last %}
+  <section class="journey-group" aria-labelledby="g-{{ track_key }}">
+    <h2 id="g-{{ track_key }}">{% if track_key == "core" %}Core{% else %}Specialties{% endif %} · Phases {% if first_in_group.id < 10 %}0{% endif %}{{ first_in_group.id }}–{% if last_in_group.id < 10 %}0{% endif %}{{ last_in_group.id }}</h2>
+    <ol class="phases" start="{{ first_in_group.id }}">
+      {% for phase in group_phases %}
+      {% if phase.status == "current" %}
+        {% assign light_state = "now" %}
+        {% assign status_class = "status status--now" %}
+        {% assign status_word = "Now" %}
+      {% else %}
+        {% assign light_state = "later" %}
+        {% assign status_class = "status status--later" %}
+        {% assign status_word = "Later" %}
+      {% endif %}
+      <li class="phase{% if phase.id == phases.first.id %} is-first{% endif %}{% if phase.id == phases.last.id %} is-last{% endif %}{% if phase.status == 'current' %} phase--current{% endif %}" data-phase-id="{{ phase.id }}" data-status="{{ phase.status }}">
+        <div class="phase__node">{% include phase-light.html state=light_state %}</div>
+        <div class="phase__meta">
+          <span class="phase__num">Phase {% if phase.id < 10 %}0{% endif %}{{ phase.id }}</span>
+          <span class="{{ status_class }}">{{ status_word }}</span>
         </div>
-      </div>
-      <div class="stage">
-        <span class="st-label">{% if prep_done == prep_total %}Next{% else %}Then{% endif %}</span>
-        <h2>Capstone</h2>
-        <p>An opportunity to work alongside a small engineering team on a production-quality project, applying software engineering principles, system design, and everything learned throughout Core. It's where my background in infrastructure and my growth as a software engineer come together.</p>
-      </div>
-    </div>
-    </div>
+        <div class="phase__body">
+          <h3>{{ phase.title }}</h3>
+          {% if phase.summary %}<p>{{ phase.summary }}</p>{% endif %}
+          {% if phase.goals and phase.goals.size > 0 %}
+          <ul class="tags" aria-label="Goals, not yet earned">
+            {% for goal in phase.goals %}
+            <li class="goal"><span class="goal__k">Goal</span> {{ goal }}</li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+  {% endfor %}
 
-    <div class="sec-foot">
-      <a class="btn ghost" href="{{ '/studylog/' | relative_url }}">Follow along in the study log &rarr;</a>
-      <a class="btn ghost" href="{{ '/resources/' | relative_url }}">What I'm learning with</a>
-    </div>
-  </div>
-</section>
+  <section class="section after-six" aria-labelledby="after-title">
+    <h2 class="kicker" id="after-title">After the six</h2>
+    <p>Later specialties, chosen one at a time at a review: cloud security, deeper networking, systems-side data center work, or AI-era infrastructure. A separate track on running and securing AI agents starts only after the first three phases are done.</p>
+  </section>
+</div>

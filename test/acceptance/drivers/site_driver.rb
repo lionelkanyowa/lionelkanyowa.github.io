@@ -108,6 +108,34 @@ module Acceptance
             }
           end
         end
+
+        def path_groups(doc)
+          doc.css("main .journey-group").map do |group|
+            {
+              heading: group.at_css("h2")&.text&.gsub(/\s+/, " ")&.strip,
+              phase_ids: group.css(".phase[data-phase-id]").map { |li| li["data-phase-id"].to_i }
+            }
+          end
+        end
+
+        def path_phases(doc)
+          doc.css("main .phase[data-phase-id]").map do |item|
+            {
+              id: item["data-phase-id"].to_i,
+              status_attr: item["data-status"],
+              light_classes: item.at_css(".light")&.[]("class").to_s.split,
+              status_word: item.at_css(".phase__meta .status")&.text&.strip,
+              date: item.at_css(".phase__window")&.text&.gsub(/\s+/, " ")&.strip,
+              title: item.at_css(".phase__body h3")&.text&.gsub(/\s+/, " ")&.strip,
+              goals: item.css(".goal").map do |g|
+                {
+                  label: g.at_css(".goal__k")&.text&.strip,
+                  text: g.text.gsub(/\s+/, " ").strip
+                }
+              end
+            }
+          end
+        end
       end
     end
   end
