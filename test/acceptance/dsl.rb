@@ -149,5 +149,54 @@ module Acceptance
       refute_match(/\b20\d{2}\s*(?:to|–|-)\s*(?:about\s+)?(?:[A-Z][a-z]+\s+)?20\d{2}\b/i, text,
         "Expected no date range on #{@current_page}")
     end
+
+    def see_home_next_phase(phase:, title:)
+      text = Drivers::SiteDriver.home_next_text(@doc)
+      refute_nil text, "Expected a Next block on home"
+      expected = "Next is Phase #{phase}, #{title}."
+      assert_includes text, expected,
+        "Expected Home Next block to include #{expected.inspect}, got #{text.inspect}"
+    end
+
+    def see_route_states(expected_by_phase)
+      expected_by_phase.each do |id, expected_word|
+        item = Drivers::SiteDriver.route_phase(@doc, id)
+        refute_nil item, "Expected phase #{id} on the Home route"
+        assert_equal expected_word, item[:status_word],
+          "Expected Home route phase #{id} to say #{expected_word.inspect}, got #{item[:status_word].inspect}"
+        assert_includes item[:light_classes], expected_light_class(expected_word),
+          "Expected Home route phase #{id} to have #{expected_light_class(expected_word)}, got #{item[:light_classes].inspect}"
+      end
+    end
+
+    def see_path_states(expected_by_phase)
+      phases = Drivers::SiteDriver.path_phases(@doc).each_with_object({}) { |p, h| h[p[:id]] = p }
+      expected_by_phase.each do |id, expected_word|
+        phase = phases[id]
+        refute_nil phase, "Expected phase #{id} on the path"
+        assert_equal expected_word, phase[:status_word],
+          "Expected path phase #{id} to say #{expected_word.inspect}, got #{phase[:status_word].inspect}"
+        assert_includes phase[:light_classes], expected_light_class(expected_word),
+          "Expected path phase #{id} to have #{expected_light_class(expected_word)}, got #{phase[:light_classes].inspect}"
+      end
+    end
+
+    def see_phase_one_is_no_longer_current
+      refute Drivers::SiteDriver.any_phase_marked_current?(@doc, 1),
+        "Expected Phase 1 not to be marked current on #{@current_page}"
+      refute_includes Drivers::SiteDriver.body_text(@doc), "Phase 1 of 6",
+        "Expected #{@current_page} not to say 'Phase 1 of 6' once Phase 2 is current"
+    end
+
+    private
+
+    def expected_light_class(status_word)
+      {
+        "Done" => "light--done",
+        "Now" => "light--now",
+        "Next" => "light--next",
+        "Later" => "light--later"
+      }.fetch(status_word)
+    end
   end
 end

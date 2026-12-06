@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require "fileutils"
 require "open3"
 require "rbconfig"
 require "nokogiri"
@@ -21,25 +22,51 @@ module Acceptance
         not_found: "404.html"
       }.freeze
 
+      FIXTURES = {
+        phase_2_current: "phase_2_current"
+      }.freeze
+
       @built_sites = {}
 
       class << self
         def build(variant = :real_data)
           return @built_sites[variant] if @built_sites.key?(variant)
 
-          case variant
-          when :real_data
-            output, status = Open3.capture2e(
-              { "JEKYLL_ENV" => "production" },
-              RbConfig.ruby, "-S", "bundle", "exec", "jekyll", "build",
-              chdir: ROOT
-            )
-            raise "Jekyll build failed:\n#{output}" unless status.success?
-
+          if variant == :real_data
+            run_jekyll_build
             @built_sites[variant] = File.join(ROOT, "_site")
+          elsif FIXTURES.key?(variant)
+            @built_sites[variant] = build_fixture(FIXTURES[variant])
           else
             raise ArgumentError, "Unknown site variant: #{variant.inspect}"
           end
+        end
+
+        def build_fixture(name)
+          base = File.join(ROOT, "tmp", "fixtures", name)
+          data_dir = File.join(base, "data")
+          dest_dir = File.join(base, "_site")
+          config_path = File.join(base, "config.yml")
+
+          FileUtils.rm_rf(base)
+          FileUtils.mkdir_p(data_dir)
+          FileUtils.cp_r(Dir.glob(File.join(ROOT, "_data", "*")), data_dir)
+          FileUtils.cp_r(Dir.glob(File.join(ROOT, "test", "fixtures", name, "*")), data_dir)
+
+          rel_data_dir = File.join("tmp", "fixtures", name, "data")
+          File.write(config_path, "data_dir: #{rel_data_dir}\n")
+
+          run_jekyll_build("--config", "_config.yml,#{config_path}", "--destination", dest_dir)
+          dest_dir
+        end
+
+        def run_jekyll_build(*extra_args)
+          output, status = Open3.capture2e(
+            { "JEKYLL_ENV" => "production" },
+            RbConfig.ruby, "-S", "bundle", "exec", "jekyll", "build", *extra_args,
+            chdir: ROOT
+          )
+          raise "Jekyll build failed:\n#{output}" unless status.success?
         end
 
         def read_page(site_dir, page)
@@ -97,9 +124,18 @@ module Acceptance
           {
             status_attr: item["data-status"],
             has_now_light: !item.at_css(".light.light--now").nil?,
+            light_classes: item.at_css(".light")&.[]("class").to_s.split,
             status_word: item.at_css(".status")&.text&.strip,
             title: item.at_css(".route__title")&.text&.gsub(/\s+/, " ")&.strip
           }
+        end
+
+        def home_next_text(doc)
+          doc.at_css("main .panel .now__next")&.text&.gsub(/\s+/, " ")&.strip
+        end
+
+        def any_phase_marked_current?(doc, id)
+          !doc.at_css("[data-phase-id='#{id}'][data-status='current']").nil?
         end
 
         def home_doorways(doc)

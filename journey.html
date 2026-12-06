@@ -6,6 +6,19 @@ description: Six phases from Linux, networking, and automation through Azure, Ku
 ---
 
 {% assign phases = site.data.phases %}
+{% assign done_phases = phases | where: "status", "done" %}
+{% assign last_done_id = done_phases | map: "id" | last %}
+{% assign next_phase = nil %}
+{% assign seen_current = false %}
+{% for p in phases %}
+  {% if p.status == "current" %}
+    {% assign seen_current = true %}
+  {% elsif seen_current and p.status == "upcoming" and next_phase == nil %}
+    {% assign next_phase = p %}
+  {% endif %}
+{% endfor %}
+{% assign core_phases = phases | where: "track", "core" %}
+{% assign last_core_status = core_phases | map: "status" | last %}
 {% assign track_keys = "core,specialty" | split: "," %}
 
 <div class="wrap">
@@ -19,14 +32,27 @@ description: Six phases from Linux, networking, and automation through Azure, Ku
   {% if group_phases.size > 0 %}
   {% assign first_in_group = group_phases | first %}
   {% assign last_in_group = group_phases | last %}
-  <section class="journey-group" aria-labelledby="g-{{ track_key }}">
+  <section class="journey-group{% if track_key == 'specialty' and last_core_status == 'done' %} is-solid{% endif %}" aria-labelledby="g-{{ track_key }}">
     <h2 id="g-{{ track_key }}">{% if track_key == "core" %}Core{% else %}Specialties{% endif %} · Phases {% if first_in_group.id < 10 %}0{% endif %}{{ first_in_group.id }}–{% if last_in_group.id < 10 %}0{% endif %}{{ last_in_group.id }}</h2>
     <ol class="phases" start="{{ first_in_group.id }}">
       {% for phase in group_phases %}
-      {% if phase.status == "current" %}
+      {% if phase.status == "done" %}
+        {% if phase.id == last_done_id %}
+          {% assign light_state = "done" %}
+          {% assign status_class = "status status--done" %}
+        {% else %}
+          {% assign light_state = "done-quiet" %}
+          {% assign status_class = "status" %}
+        {% endif %}
+        {% assign status_word = "Done" %}
+      {% elsif phase.status == "current" %}
         {% assign light_state = "now" %}
         {% assign status_class = "status status--now" %}
         {% assign status_word = "Now" %}
+      {% elsif next_phase and phase.id == next_phase.id %}
+        {% assign light_state = "next" %}
+        {% assign status_class = "status" %}
+        {% assign status_word = "Next" %}
       {% else %}
         {% assign light_state = "later" %}
         {% assign status_class = "status status--later" %}
