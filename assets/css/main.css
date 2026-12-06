@@ -446,10 +446,14 @@ main { display: block; }
   color: var(--ink); text-decoration: none; font-size: var(--fs-small);
 }
 .site-footer li a:hover { color: var(--now); }
-.site-footer .handle { font-family: var(--mono); font-size: var(--fs-tiny); color: var(--muted); overflow-wrap: anywhere; }
 .site-footer .brand { min-height: 44px; }
 .footer-email { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--fs-small); }
 .footer-about p { color: var(--muted); font-size: var(--fs-small); margin: var(--s2) 0 0; }
-@media (min-width: 1024px) {
-  .footer-social ul { columns: 2; column-gap: var(--s5); }
+.footer-social .social-icons { display: flex; flex-wrap: wrap; gap: 4px; margin-left: -12px; }
+.footer-social .social-icons a {
+  justify-content: center; min-width: 44px; min-height: 44px;
+  border-radius: var(--radius); color: var(--muted);
 }
+.footer-social .social-icons a:hover,
+.footer-social .social-icons a:focus-visible { color: var(--now); }
+.footer-social .social-icons svg { width: 20px; height: 20px; display: block; }

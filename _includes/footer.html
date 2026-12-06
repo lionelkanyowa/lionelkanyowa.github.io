@@ -17,14 +17,14 @@
       </ul>
     </nav>
     <div class="footer-social">
-      <h2 class="kicker">Elsewhere</h2>
-      <ul>
-        {% if site.author.github %}<li><a href="https://github.com/{{ site.author.github }}">GitHub <span class="handle">{{ site.author.github }}</span></a></li>{% endif %}
-        {% if site.author.linkedin %}<li><a href="https://linkedin.com/in/{{ site.author.linkedin }}">LinkedIn <span class="handle">{{ site.author.linkedin }}</span></a></li>{% endif %}
-        {% if site.author.twitter %}<li><a href="https://x.com/{{ site.author.twitter }}">X <span class="handle">{{ site.author.twitter }}</span></a></li>{% endif %}
-        {% if site.author.instagram %}<li><a href="https://www.instagram.com/{{ site.author.instagram }}/">Instagram <span class="handle">{{ site.author.instagram }}</span></a></li>{% endif %}
-        {% if site.author.youtube %}<li><a href="https://www.youtube.com/@{{ site.author.youtube }}">YouTube <span class="handle">@{{ site.author.youtube }}</span></a></li>{% endif %}
-        {% if site.author.medium %}<li><a href="https://medium.com/@{{ site.author.medium }}">Medium <span class="handle">@{{ site.author.medium }}</span></a></li>{% endif %}
+      <h2 class="kicker">You can also find me</h2>
+      <ul class="social-icons">
+        {% if site.author.github %}<li><a href="https://github.com/{{ site.author.github }}" aria-label="GitHub">{% include icons/social.html name="github" %}</a></li>{% endif %}
+        {% if site.author.linkedin %}<li><a href="https://linkedin.com/in/{{ site.author.linkedin }}" aria-label="LinkedIn">{% include icons/social.html name="linkedin" %}</a></li>{% endif %}
+        {% if site.author.twitter %}<li><a href="https://x.com/{{ site.author.twitter }}" aria-label="X">{% include icons/social.html name="x" %}</a></li>{% endif %}
+        {% if site.author.instagram %}<li><a href="https://www.instagram.com/{{ site.author.instagram }}/" aria-label="Instagram">{% include icons/social.html name="instagram" %}</a></li>{% endif %}
+        {% if site.author.youtube %}<li><a href="https://www.youtube.com/@{{ site.author.youtube }}" aria-label="YouTube">{% include icons/social.html name="youtube" %}</a></li>{% endif %}
+        {% if site.author.medium %}<li><a href="https://medium.com/@{{ site.author.medium }}" aria-label="Medium">{% include icons/social.html name="medium" %}</a></li>{% endif %}
       </ul>
     </div>
   </div>

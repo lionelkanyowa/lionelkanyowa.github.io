@@ -132,6 +132,36 @@ module Acceptance
       end
     end
 
+    def see_footer_social(heading:, profiles:)
+      social = Drivers::SiteDriver.footer_social(@doc)
+      refute_nil social, "Expected a footer social section"
+      assert_equal heading, social[:heading],
+        "Expected footer social heading #{heading.inspect}, got #{social[:heading].inspect}"
+      refute_equal "Elsewhere", social[:heading]
+
+      by_name = social[:links].each_with_object({}) { |l, h| h[l[:name]] = l }
+      assert_equal profiles.size, social[:links].size,
+        "Expected #{profiles.size} social profile links in footer, got #{social[:links].size}"
+
+      profiles.each do |name, expected_href|
+        link = by_name[name]
+        refute_nil link, "Expected footer social link named #{name.inspect} (found: #{by_name.keys.inspect})"
+        assert_equal expected_href, link[:href], "Expected #{name} link to point to #{expected_href.inspect}"
+        assert link[:has_svg], "Expected #{name} footer link to render an inline SVG icon"
+        refute_empty link[:aria_label].to_s, "Expected #{name} footer icon link to have an accessible aria-label"
+      end
+    end
+
+    def see_single_footer_email(email)
+      mailtos = Drivers::SiteDriver.footer_mailto_links(@doc)
+      assert_equal ["mailto:#{email}"], mailtos,
+        "Expected email #{email.inspect} to appear once in footer, got #{mailtos.inspect}"
+
+      social_hrefs = Drivers::SiteDriver.footer_social(@doc)[:links].map { |l| l[:href] }
+      refute social_hrefs.any? { |h| h.to_s.start_with?("mailto:") },
+        "Expected email not to appear inside the footer social icon row"
+    end
+
     def see_path_groups(expected_groups)
       groups = Drivers::SiteDriver.path_groups(@doc)
       assert_equal expected_groups.size, groups.size,

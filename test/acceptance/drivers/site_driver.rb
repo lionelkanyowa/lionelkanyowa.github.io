@@ -176,6 +176,29 @@ module Acceptance
           end
         end
 
+        def footer_social(doc)
+          section = doc.at_css("footer.site-footer .footer-social")
+          return nil unless section
+
+          {
+            heading: section.at_css("h2")&.text&.gsub(/\s+/, " ")&.strip,
+            links: section.css("a").map do |a|
+              aria = a["aria-label"]&.strip
+              text = a.text.gsub(/\s+/, " ").strip
+              {
+                name: aria && !aria.empty? ? aria : text,
+                href: a["href"],
+                has_svg: !a.at_css("svg").nil?,
+                aria_label: aria
+              }
+            end
+          }
+        end
+
+        def footer_mailto_links(doc)
+          doc.css("footer.site-footer a[href^='mailto:']").map { |a| a["href"] }
+        end
+
         def path_groups(doc)
           doc.css("main .journey-group").map do |group|
             {
