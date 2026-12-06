@@ -424,6 +424,29 @@ module Acceptance
         "Expected no portrait after 'What I'm using now'"
     end
 
+    def see_about_voice(heading:, last_paragraph:, roles:, forbidden_headings:, forbidden_phrase:)
+      assert_equal heading, Drivers::SiteDriver.headline(@doc),
+        "Expected About heading #{heading.inspect}, got #{Drivers::SiteDriver.headline(@doc).inspect}"
+
+      paragraphs = Drivers::SiteDriver.about_body_paragraphs(@doc)
+      refute_empty paragraphs, "Expected About body paragraphs"
+      assert_equal last_paragraph, paragraphs.last,
+        "Expected last About paragraph to be #{last_paragraph.inspect}, got #{paragraphs.last.inspect}"
+
+      assert_equal roles, Drivers::SiteDriver.about_role_chips(@doc),
+        "Expected About to reuse the seven Home role chips"
+
+      headings = Drivers::SiteDriver.about_headings(@doc)
+      forbidden_headings.each do |forbidden|
+        refute headings.any? { |h| h.casecmp?(forbidden) },
+          "Expected About not to have a section labelled #{forbidden.inspect}"
+      end
+
+      raw = Drivers::SiteDriver.read_raw_file(@site_dir, "about/index.html")
+      refute_match(/#{Regexp.escape(forbidden_phrase)}/i, raw,
+        "Expected #{forbidden_phrase.inspect} not to appear anywhere on About (including metadata)")
+    end
+
     def see_posts_neutralized(expected_day_facts)
       provider_pattern = /launch ?school|launchschool|launch-school|lsbot/i
 

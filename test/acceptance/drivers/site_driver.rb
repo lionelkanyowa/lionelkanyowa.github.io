@@ -245,6 +245,14 @@ module Acceptance
           doc.css("main h1, main h2, main h3").map { |h| h.text.gsub(/\s+/, " ").strip }
         end
 
+        def about_body_paragraphs(doc)
+          doc.css("main .about-body p").map { |p| p.text.gsub(/\s+/, " ").strip }
+        end
+
+        def about_role_chips(doc)
+          doc.css("main .about-body .role").map { |el| el.text.gsub(/\s+/, " ").strip }
+        end
+
         def about_portraits(doc)
           doc.css("main figure.portrait").map do |fig|
             img = fig.at_css("img")

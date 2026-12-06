@@ -19,13 +19,34 @@ description: Network and systems administrator working toward infrastructure eng
       <figcaption>Photo by Anthony Isensee.</figcaption>
     </figure>
     <div class="about-body">
-      <p>I'm Lionel Kanyowa, a Network and Systems Administrator at a nonprofit in Michigan. Most days I'm responsible for the technology that keeps our organization running—from hybrid identity and endpoint management to telephony, networking, and the internal tools our distributed staff rely on. I earned a B.S. in Informatics from Andrews University, but a large part of what I use every day has been self-taught through years of building, breaking, and troubleshooting systems.</p>
+      <p>I'm Lionel. I'm originally from Zimbabwe, I grew up in the UK, and I've lived in the US for more than ten years.</p>
 
-      <p>Lately I've been expanding into software engineering through Launch School. Its mastery-based approach fits the way I like to learn. I don't mind spending extra time on a topic if it means I truly understand it. For me, learning isn't just about knowing that something works—it's about understanding why it works.</p>
+      <p>I was about ten when our family got its first computer, and I was hooked from the moment I got my hands on it. I broke it, fixed it, and broke it again, and that's where the obsession started. At school I was pushed toward the sciences, biology and chemistry, and only ever took one computer course. It wasn't until I moved to the US that I came back to it.</p>
 
-      <p>That same curiosity is what led me to build a home lab. I run a private network behind an OPNsense firewall and host open-source services on Proxmox. I didn't build it for a résumé or certifications; I built it because I wanted to understand how all the pieces fit together. I enjoy seeing how systems interact, and once a technical problem catches my attention, I usually can't leave it alone until I've figured it out.</p>
+      <p>At Lake Michigan College I set out to do a networking associate's degree. I finished with a general studies associate's that was mostly networking classes, then went on to a B.S. in Informatics at Andrews University. Today I'm a network and systems administrator at a nonprofit in Michigan, responsible for the technology that keeps our organization running: hybrid identity, endpoint management, telephony, networking, and the internal tools our staff rely on.</p>
+
+      <p>Right now I'm studying Linux fundamentals, the first step on a path toward becoming a well-rounded infrastructure engineer. The goal is a foundation I can carry into these kinds of roles:</p>
+
+      {% include role-chips.html %}
+
+      <p>I enjoy seeing how systems interact, and once a technical problem catches my attention, I usually can't leave it alone until I've figured it out.</p>
+
+      <p>Outside of work and learning infrastructure, I like long walks outside, usually with a camera. I work out, I spend as much time as I can with my wife, and lately a lot of my free time goes into learning about AI and agents.</p>
     </div>
   </div>
+
+  {% if site.data.about.photos and site.data.about.photos.size > 0 %}
+  <section class="section" aria-label="Photos">
+    <div class="photo-strip">
+      {% for photo in site.data.about.photos %}
+      <figure class="photo-strip__item">
+        <img src="{{ photo.src | relative_url }}" alt="{{ photo.alt | escape }}"{% if photo.width and photo.height %} width="{{ photo.width }}" height="{{ photo.height }}"{% endif %} loading="lazy">
+        {% if photo.caption %}<figcaption>{{ photo.caption | escape }}</figcaption>{% endif %}
+      </figure>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
 
   <section class="section" aria-labelledby="using-title">
     <h2 class="kicker" id="using-title">What I'm using now</h2>

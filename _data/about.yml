@@ -1,0 +1,4 @@
+# Optional strip of Lionel's own photos shown on /about/ after the body paragraphs.
+# Each item: src, alt, width, height, and optional caption.
+# Leave empty ([]) when there are no photos to show.
+photos: []
