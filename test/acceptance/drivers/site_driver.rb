@@ -154,6 +154,28 @@ module Acceptance
           end
         end
 
+        def home_roles_block(doc)
+          heading = doc.at_css("main #roles-title")
+          return nil unless heading
+
+          block = heading.parent
+          {
+            lead: block.at_css(".roles-lead")&.text&.gsub(/\s+/, " ")&.strip,
+            roles: block.css(".role").map { |el| el.text.gsub(/\s+/, " ").strip },
+            later: block.at_css(".roles-later")&.text&.gsub(/\s+/, " ")&.strip
+          }
+        end
+
+        def home_principles(doc)
+          doc.css("main .principles .principle").map do |item|
+            {
+              num: item.at_css(".principle__num")&.text&.strip,
+              title: item.at_css(".principle__title")&.text&.gsub(/\s+/, " ")&.strip,
+              body: item.at_css(".principle__body")&.text&.gsub(/\s+/, " ")&.strip
+            }
+          end
+        end
+
         def path_groups(doc)
           doc.css("main .journey-group").map do |group|
             {

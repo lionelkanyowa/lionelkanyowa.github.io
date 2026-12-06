@@ -254,8 +254,9 @@ main { display: block; }
 }
 .goal__k { color: var(--muted); }
 .role {
-  display: inline-block; font-size: var(--fs-small); line-height: 1.4;
-  color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px;
+  display: inline-block; font-family: var(--mono); font-size: var(--fs-label); line-height: 1.45;
+  color: var(--ink); background: var(--surface-2); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 7px 14px;
 }
 
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--s5); --node-bg: var(--surface); }
@@ -290,9 +291,21 @@ main { display: block; }
 .route-block { border-top: 1px solid var(--line); margin-top: var(--s5); padding-top: var(--s5); }
 @media (min-width: 768px) { .route-block { margin-top: var(--s6); padding-top: var(--s6); } }
 
+.section--follow { padding-top: var(--s8); }
+@media (min-width: 768px) { .section--follow { padding-top: var(--s9); } }
 .two-up { display: grid; gap: var(--s7); }
 @media (min-width: 900px) { .two-up { grid-template-columns: 1fr 1fr; gap: var(--s8); } }
-.roles-later { color: var(--muted); font-size: var(--fs-small); margin-top: var(--s4); max-width: 52ch; }
+.roles-lead { font-size: 1.125rem; font-weight: 500; line-height: 1.45; color: var(--ink); margin: 0 0 var(--s4); max-width: 44ch; }
+.roles-later { color: var(--muted); font-size: var(--fs-small); margin-top: var(--s5); max-width: 52ch; }
+
+.principles { list-style: none; border-top: 1px solid var(--line); }
+.principle {
+  display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0 var(--s3);
+  align-items: baseline; padding: var(--s4) 0; border-bottom: 1px solid var(--line);
+}
+.principle__num { font-family: var(--mono); font-size: var(--fs-label); color: var(--muted); }
+.principle__title { font-size: 1.125rem; font-weight: 500; line-height: 1.35; color: var(--ink); margin: 0; }
+.principle__body { font-size: var(--fs-small); line-height: 1.55; color: var(--muted); margin: 4px 0 0; }
 
 .doors { list-style: none; display: grid; gap: 0; border-top: 1px solid var(--line); }
 @media (min-width: 640px) { .doors { grid-template-columns: 1fr 1fr; column-gap: var(--s6); } }

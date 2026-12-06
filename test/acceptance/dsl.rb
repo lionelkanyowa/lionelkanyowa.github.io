@@ -106,6 +106,32 @@ module Acceptance
       end
     end
 
+    def see_roles_tied_to_path(lead:, roles:, later:)
+      block = Drivers::SiteDriver.home_roles_block(@doc)
+      refute_nil block, "Expected Roles block on home"
+      assert_equal lead, block[:lead],
+        "Expected Roles lead line #{lead.inspect}, got #{block[:lead].inspect}"
+      assert_equal roles, block[:roles],
+        "Expected role list #{roles.inspect}, got #{block[:roles].inspect}"
+      assert_equal later, block[:later],
+        "Expected later aim line #{later.inspect}, got #{block[:later].inspect}"
+    end
+
+    def see_numbered_principles(expected_principles)
+      items = Drivers::SiteDriver.home_principles(@doc)
+      assert_equal expected_principles.size, items.size,
+        "Expected #{expected_principles.size} numbered principles under How I work, got #{items.size}"
+
+      expected_principles.each_with_index do |(num, first_line, support), idx|
+        item = items[idx]
+        assert_equal num, item[:num], "Expected principle #{idx + 1} numeral #{num.inspect}, got #{item[:num].inspect}"
+        assert_includes item[:title].to_s, first_line,
+          "Expected principle #{num} first line to include #{first_line.inspect}, got #{item[:title].inspect}"
+        assert_equal support, item[:body],
+          "Expected principle #{num} support line #{support.inspect}, got #{item[:body].inspect}"
+      end
+    end
+
     def see_path_groups(expected_groups)
       groups = Drivers::SiteDriver.path_groups(@doc)
       assert_equal expected_groups.size, groups.size,
