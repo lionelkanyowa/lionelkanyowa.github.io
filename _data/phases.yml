@@ -4,7 +4,7 @@
   track: core
   expected: March 2027
   summary: Linux from the ground up, then Docker, while studying for the LFCS.
-  now_note: Studying with KodeKloud. LFCS and KodeKloud are in-progress goals, not certificates I hold.
+  now_note: I'm studying Linux fundamentals with KodeKloud. The goal is to sit the LFCS.
   goals: [LFCS]
 - id: 2
   title: Networking

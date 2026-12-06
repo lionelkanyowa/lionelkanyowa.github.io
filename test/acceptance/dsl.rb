@@ -179,6 +179,33 @@ module Acceptance
       end
     end
 
+    def see_home_phase_note(expected_note, expected_date:)
+      panel = Drivers::SiteDriver.home_now_panel(@doc)
+      refute_nil panel, "Expected a Now panel on home"
+      assert_equal expected_note, panel[:note],
+        "Expected Home Phase 1 note to be #{expected_note.inspect}, got #{panel[:note].inspect}"
+      refute_match(/\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\b|\b20\d{2}\b/i,
+        panel[:note].to_s,
+        "Expected Home Phase 1 note not to contain a month or year: #{panel[:note].inspect}")
+      assert_equal "Expected #{expected_date}", panel[:window],
+        "Expected Home Now panel to show 'Expected #{expected_date}' under the note, got #{panel[:window].inspect}"
+    end
+
+    def see_no_disclaimer_wording_on_any_page(phrases)
+      pages = Drivers::SiteDriver.built_html_pages(@site_dir)
+      refute_empty pages, "Expected built HTML pages in #{@site_dir}"
+
+      pages.each do |page|
+        phrases.each do |phrase|
+          pattern = /#{Regexp.escape(phrase)}/i
+          refute_match pattern, page[:text],
+            "Expected #{page[:path]} visible text not to contain disclaimer wording #{phrase.inspect}"
+          refute_match pattern, page[:attributes],
+            "Expected #{page[:path]} attributes (such as aria-label) not to contain disclaimer wording #{phrase.inspect}"
+        end
+      end
+    end
+
     def see_journal_entries_newest_first(expected_entries)
       entries = Drivers::SiteDriver.journal_entries(@doc)
       assert_equal expected_entries.size, entries.size,

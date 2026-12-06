@@ -69,7 +69,7 @@ description: Six phases from Linux, networking, and automation through Azure, Ku
           <h3>{{ phase.title }}</h3>
           {% if phase.summary %}<p>{{ phase.summary }}</p>{% endif %}
           {% if phase.goals and phase.goals.size > 0 %}
-          <ul class="tags" aria-label="Goals, not yet earned">
+          <ul class="tags" aria-label="Goals">
             {% for goal in phase.goals %}
             <li class="goal"><span class="goal__k">Goal</span> {{ goal }}</li>
             {% endfor %}

@@ -116,6 +116,7 @@ module Acceptance
             has_now_light: !panel.at_css(".light.light--now").nil?,
             status_word: panel.at_css(".status.status--now")&.text&.strip,
             heading: panel.at_css("h3")&.text&.gsub(/\s+/, " ")&.strip,
+            note: panel.at_css("h3 + p")&.text&.gsub(/\s+/, " ")&.strip,
             window: panel.at_css(".now__window")&.text&.gsub(/\s+/, " ")&.strip,
             text: panel.text.gsub(/\s+/, " ").strip
           }
@@ -229,6 +230,19 @@ module Acceptance
           raise "Built file not found: #{full_path}" unless File.exist?(full_path)
 
           File.read(full_path)
+        end
+
+        def built_html_pages(site_dir)
+          Dir.glob(File.join(site_dir, "**", "*.html")).sort.map do |full_path|
+            rel_path = full_path.delete_prefix("#{site_dir}/")
+            doc = Nokogiri::HTML5.parse(File.read(full_path))
+            attr_values = doc.css("*").flat_map { |el| el.attribute_nodes.map(&:value) }
+            {
+              path: rel_path,
+              text: doc.text.gsub(/\s+/, " ").tr("\u2019", "'").strip,
+              attributes: attr_values.join(" ").gsub(/\s+/, " ").tr("\u2019", "'").strip
+            }
+          end
         end
 
         def feed_entries(site_dir)
